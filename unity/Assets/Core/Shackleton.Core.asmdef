@@ -1,0 +1,6 @@
+{
+    "name": "Shackleton.Core",
+    "rootNamespace": "Shackleton.Core",
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

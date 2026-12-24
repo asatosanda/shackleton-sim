@@ -1,0 +1,24 @@
+{
+  "rim": {
+    "base_url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/",
+    "files": {
+      "Site04_final_adj_5mpp_surf.tif": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+      "Site04_final_adj_5mpp_slp.tif": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579"
+    },
+    "height": "Site04_final_adj_5mpp_surf.tif",
+    "slope": "Site04_final_adj_5mpp_slp.tif"
+  },
+  "region": {
+    "url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+    "size": 2696082051
+  },
+  "origin_m": [-8677.5, -14677.5],
+  "tile_cells": 256,
+  "blend_m": 640,
+  "levels": [
+    { "spacing_m": 5, "first_tile": [0, 0], "tiles": [12, 12] },
+    { "spacing_m": 10, "first_tile": [0, 0], "tiles": [6, 6] },
+    { "spacing_m": 20, "first_tile": [-2, -2], "tiles": [8, 8] },
+    { "spacing_m": 40, "first_tile": [-4, -4], "tiles": [8, 8] }
+  ]
+}
