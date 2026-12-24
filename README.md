@@ -2,8 +2,10 @@
 
 A lunar surface operations simulator on real terrain from the rim of Shackleton crater.
 
-**Status:** early development. You can fly over the real terrain in a browser. The sun is a
-placeholder and there is no rover yet.
+**Status:** early development. You can drive a stand-in rover on the real terrain in a browser,
+and record and replay a session with identical results. The sun and the driving are placeholders.
+
+Play it: https://asatosanda.github.io/shackleton-sim/
 
 ## Build and play
 
@@ -22,6 +24,15 @@ the `gh-pages` branch.
 To work in the Unity editor, run `python -m tools.terrain.build`, open the `unity` folder, and
 choose **Shackleton > Create scene** from the menu.
 
+## Record and replay
+
+Press R to start recording and R again to stop. The browser downloads a text file. Press P to
+replay it, or replay it without graphics:
+
+```
+dotnet run --project tools/replay -- shackleton-recording.txt
+```
+
 ## Run the tests
 
 The core tests need the .NET 8 SDK and the terrain from `python -m tools.terrain.build`.
@@ -34,6 +45,7 @@ dotnet test tests/core
 ## Layout
 
 - `tools/terrain`: downloads NASA height maps and cuts them into tiles
+- `tools/replay`: replays a recording without graphics
 - `unity/Assets/Core`: simulation code in plain C#, with no Unity dependency
 - `unity/Assets/View`: loads and draws the terrain
 - `unity/Assets/Editor`: creates the scene and builds the web player

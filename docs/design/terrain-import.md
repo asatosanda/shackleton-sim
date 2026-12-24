@@ -32,16 +32,13 @@ of 0.04 m with a standard deviation of 0.68 m. Single points near the border dif
 which the gradual change spreads out.
 
 **Storage.** Heights are 16-bit whole numbers with one offset and step per level. The step at
-level 0 is 0.071 m.
+level 0 is 0.0703 m. Offsets and steps are multiples of 1/1024 m, so every reader gets exactly the
+same heights.
 
 **Download.** The regional file is 2.7 GB. The importer reads its index and fetches only the
 pieces it needs, about 50 MB.
 
-**Drawing.** `TerrainSelector` starts from the coarsest tiles and splits a tile into its four
-children when the start point is closer to it than one tile width. The scene draws 139 tiles.
-Level 0 uses every height, and the other levels use every second one. A strip hangs below each
-tile's edge to hide gaps between levels. The choice of tiles is fixed for now, and following the
-camera is part of milestone 2.
+**Drawing.** See [level of detail](level-of-detail.md).
 
 ## Source
 

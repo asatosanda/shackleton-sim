@@ -78,6 +78,21 @@ public class SimulationTests
         Assert.Equal(sim.State.Hash(), again.State.Hash());
     }
 
+    // Recorded in the web build. If the terrain, craters or driving change on purpose, record it again.
+    [Fact]
+    [Trait("Needs", "terrain")]
+    public void ChromeRecordingReplaysIdenticallyHere()
+    {
+        Recording recording = Recording.Parse(System.IO.File.ReadAllText(RealTerrain.TestFile("chrome-recording.txt")));
+        Simulation sim = recording.CreateSimulation(RealTerrain.Open());
+        foreach (RoverInput input in recording.Inputs())
+        {
+            sim.Step(input);
+            Assert.True(recording.Matches(sim.State), $"Different at tick {sim.State.Tick}");
+        }
+        Assert.True(sim.State.Tick > 700);
+    }
+
     [Fact]
     public void NoticesATinyDifference()
     {

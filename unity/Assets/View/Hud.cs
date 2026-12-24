@@ -43,7 +43,8 @@ namespace Shackleton.View
                 ? "W A S D to fly, Q and E for down and up, Shift for fast. Tab returns to the rover."
                 : "W A S D to drive, scroll to zoom. Tab to fly.";
             string slope = $"{Mathf.Atan((float)s.Pitch) * Mathf.Rad2Deg:0}° pitch, {Mathf.Atan((float)s.Roll) * Mathf.Rad2Deg:0}° roll";
-            return "Shackleton crater rim, from NASA LOLA elevation data. Craters under 16 m, the sun and the driving are placeholders or synthesized.\n"
+            return "Shackleton crater rim, from NASA LOLA elevation data. Craters under 16 m are synthesized.\n"
+                 + "The sun and the driving are placeholders.\n"
                  + $"{controls} Drag to look. R to {(Session.Recording ? "stop recording" : "record")}, P to replay.\n"
                  + $"Elevation {s.Height:0.0} m, {s.Speed:0.0} m/s, {slope}, {s.Distance:0} m driven, {1 / smoothedFrame:0} fps\n"
                  + Session.Message;
