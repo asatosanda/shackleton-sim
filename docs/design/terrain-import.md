@@ -2,7 +2,7 @@
 
 ## What it does
 
-`tools/terrain` turns two NASA height maps into square tiles at four levels of detail.
+`tools/terrain` turns three NASA height maps into square tiles at six levels of detail.
 `unity/Assets/Core` reads the tiles and places them on a round Moon.
 
 | Level | Spacing | Area covered | Source |
@@ -11,6 +11,8 @@
 | 1 | 10 m | 15.4 × 15.4 km | Rim map, averaged |
 | 2 | 20 m | 41 × 41 km | Rim map averaged inside, regional map outside |
 | 3 | 40 m | 82 × 82 km | Both, averaged |
+| 4 | 80 m | 164 × 164 km | NASA's 80 m version of the regional map |
+| 5 | 160 m | 328 × 328 km | The same, averaged |
 
 Each tile covers 256 × 256 cells, so it has 257 × 257 heights and shares its edges with its
 neighbors. A one-sample border is stored around it so that shading matches across the edge. One
@@ -24,7 +26,8 @@ R = 1737.4 km. For a point at angle c from the pole and longitude λ:
     ρ = 2R tan(c / 2),   x = ρ sin λ,   y = ρ cos λ
 
 Heights are measured from the sphere. `LocalFrame` converts map positions to a flat frame that
-touches the Moon at one point, so distant ground drops by about d² / 2R. That is 460 m at 40 km.
+touches the Moon at one point, so distant ground drops by about d² / 2R. That is 460 m at 40 km
+and 7.7 km at 164 km.
 
 **Joining the maps.** Over the outer 640 m of level 0, heights change smoothly from the rim map
 to the regional map with weight w = t²(3 − 2t). Averaged to 20 m, the two maps differ by a median

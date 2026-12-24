@@ -12,8 +12,15 @@ Lunar Orbiter Laser Altimeter (LOLA) height maps, NASA Goddard Space Flight Cent
   Barker et al. (2023), Planetary Science Journal 4, 183,
   [doi:10.3847/PSJ/acf3e1](https://doi.org/10.3847/PSJ/acf3e1).
   Data: [doi:10.60903/gsfcpgda-lola-spole](https://doi.org/10.60903/gsfcpgda-lola-spole).
+- Average sunlight and permanent shadow maps ([product 69](https://pgda.gsfc.nasa.gov/products/69)),
+  used only for checking. Mazarico et al. (2011), Icarus 211, 1066–1081.
 
 The download pages ask for a citation and state no license. NASA's Planetary Data System
 says its archived data sets [are in the public domain](https://pds-geosciences.wustl.edu/faq.html).
+
+## Sun position
+
+DE440 ephemeris and lunar orientation files from NASA's
+[Navigation and Ancillary Information Facility](https://naif.jpl.nasa.gov/), read with SpiceyPy.
 
 NASA does not endorse this project.

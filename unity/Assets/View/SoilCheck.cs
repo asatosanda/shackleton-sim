@@ -42,7 +42,7 @@ namespace Shackleton.View
                             worst = Math.Abs(drawn - model);
                             where = $"incidence {i + 0.5}, emission {e + 0.5}, azimuth {azimuth}";
                         }
-                        if (i == 30 && azimuth % 180 == 0 && e % 5 == 0)
+                        if (i == 30 && azimuth % 180 == 0)
                             Debug.Log(FormattableString.Invariant($"soil,{azimuth},{e + 0.5},{drawn:R},{model:R}"));
                     }
             }
