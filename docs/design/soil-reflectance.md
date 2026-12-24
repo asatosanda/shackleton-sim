@@ -54,7 +54,7 @@ Sun overhead, darker than coal, while the Moon's average is about 0.12. With 0.3
 
 | Check | Result |
 | --- | --- |
-| Shader against the C# model, 48,600 angle pairs in Chrome | SOIL_RESULT |
+| Shader against the C# model, 48,600 angle pairs in Chrome | Largest difference 0.00008 in I/F, where values run up to about 0.2 |
 | Swapping Sun and viewer follows Helmholtz reciprocity | Exact to 9 decimals |
 | Disk of the full Moon | Nearly flat, as seen from Earth |
 

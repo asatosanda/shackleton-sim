@@ -6,6 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from tools.terrain.build import DATA, ROOT
@@ -55,7 +56,30 @@ def lunar_day():
     figure.savefig(IMAGES / "lunar-day.png", dpi=130)
 
 
+def soil_curve():
+    """From the browser's check: open the player with ?check=soil and save the lines that start with "soil,"."""
+    rows = np.loadtxt(ROOT / "tests/core/chrome-soil.csv", delimiter=",", usecols=(1, 2, 3, 4))
+    # The Sun is 30.5 degrees from straight up, and the viewer moves from the far side to past it.
+    view = np.where(rows[:, 0] == 0, rows[:, 1], -rows[:, 1])
+    rows, view = rows[np.argsort(view)], np.sort(view)
+    figure, axis = plt.subplots(figsize=(7.4, 4.2), layout="constrained")
+    axis.plot(view, rows[:, 3], color="#257de0", linewidth=2, label="Hapke model")
+    axis.plot(view[::6], rows[::6, 2], "o", color="#f47230", markeredgecolor="white", markersize=8, label="Shader in Chrome")
+    matte = rows[:, 3][np.abs(view).argmin()]
+    axis.axhline(matte, color="#999999", linewidth=1, linestyle="--", label="Matte surface, matched straight down")
+    axis.annotate("Sun directly behind the viewer", (30.5, rows[:, 3].max()), xytext=(-8, -4), textcoords="offset points",
+                  ha="right", color=INK)
+    axis.set_title("Lunar soil brightness, with the Sun 30.5° from overhead")
+    axis.set_xlabel("Viewer's angle from straight down (degrees, positive on the Sun's side)")
+    axis.set_ylabel("Brightness (I/F)")
+    axis.set_ylim(0, None)
+    axis.spines[["top", "right"]].set_visible(False)
+    axis.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.88))
+    figure.savefig(IMAGES / "soil-curve.png", dpi=130)
+
+
 if __name__ == "__main__":
     IMAGES.mkdir(parents=True, exist_ok=True)
     average()
     lunar_day()
+    soil_curve()

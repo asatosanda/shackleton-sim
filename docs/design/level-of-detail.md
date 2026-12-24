@@ -3,13 +3,13 @@
 ## What it does
 
 The view covers 328 km but shows ground under the rover every 31 cm. Drawing all of it that finely
-would take over 100 billion triangles, so the ground is split into patches that are finer near the
+would take about 2 trillion triangles, so the ground is split into patches that are finer near the
 viewer.
 
 ## Method
 
-**Patches.** Every patch is 64 × 64 cells. There are twelve levels, from 0.31 m to 640 m spacing. Levels
-0 to 5 use NASA tiles directly. Coarser levels skip samples. Finer ones follow a smooth
+**Patches.** Every patch is 64 × 64 cells. There are twelve levels, from 0.31 m to 640 m
+spacing. Levels 0 to 5 use NASA tiles directly. Coarser levels skip samples. Finer ones follow a smooth
 Catmull-Rom surface through the 5 m heights and add [small craters](small-craters.md).
 
 **Choosing.** `PatchSelector` walks a quadtree. A patch splits into four when the viewer is within
@@ -37,14 +37,14 @@ from Strugar (2009), "Continuous Distance-Dependent Level of Detail for Renderin
 | Check | Result |
 | --- | --- |
 | Neighboring patches at every level | Edges meet within 2 mm, or 0.02% of the spacing if larger |
-| A fully blended patch against its coarser parent | Within 2 cm |
+| A fully blended patch against its coarser parent | Within 2 cm, or 0.05% of the coarser spacing if larger |
 | Finest patch against the ground the rover drives on | Within 1 mm |
 | Coverage from four viewpoints | Every place drawn exactly once |
 
 ## Interview questions
 
 **1. Why not use Unity's Terrain?**
-It expects flat ground of one resolution. This needs ten resolutions, NASA's tiles, and the Moon's
+It expects flat ground of one resolution. This needs twelve resolutions, NASA's tiles, and the Moon's
 curve.
 
 **2. What causes popping, and how is it avoided?**
