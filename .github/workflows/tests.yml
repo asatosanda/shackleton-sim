@@ -28,3 +28,5 @@ jobs:
         run: python -m pytest -s
       - name: Core tests
         run: dotnet test tests/core
+      - name: Replay tool builds
+        run: dotnet build tools/replay

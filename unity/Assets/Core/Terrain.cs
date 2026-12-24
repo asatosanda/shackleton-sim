@@ -6,6 +6,7 @@ namespace Shackleton.Core
     [Serializable]
     public sealed class TerrainManifest
     {
+        public string digest;
         public double origin_x_m, origin_y_m, moon_radius_m;
         public int tile_cells;
         public TerrainLevel[] levels;
@@ -69,5 +70,24 @@ namespace Shackleton.Core
             double north = HeightAt(row + 1, column) * (1 - u) + HeightAt(row + 1, column + 1) * u;
             return south * (1 - v) + north * v;
         }
+
+        /// <summary>
+        /// Catmull-Rom height, which passes through every sample without creases between them.
+        /// Positions just past the tile's edge continue the nearest cell.
+        /// </summary>
+        public double Smooth(double mapX, double mapY)
+        {
+            double u = (mapX - West) / Spacing, v = (mapY - South) / Spacing;
+            int column = Math.Max(0, Math.Min((int)u, Cells - 1)), row = Math.Max(0, Math.Min((int)v, Cells - 1));
+            u -= column;
+            v -= row;
+            return Cubic(Along(row - 1), Along(row), Along(row + 1), Along(row + 2), v);
+
+            double Along(int r) =>
+                Cubic(HeightAt(r, column - 1), HeightAt(r, column), HeightAt(r, column + 1), HeightAt(r, column + 2), u);
+        }
+
+        static double Cubic(double a, double b, double c, double d, double t) =>
+            b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
     }
 }

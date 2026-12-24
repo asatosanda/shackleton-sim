@@ -18,14 +18,27 @@ namespace Shackleton.Editor
         public static void CreateScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var terrain = new GameObject("Terrain").AddComponent<TerrainView>();
             var viewer = new GameObject("Camera") { tag = "MainCamera" };
             var camera = viewer.AddComponent<Camera>();
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
-            camera.nearClipPlane = 1;
+            camera.nearClipPlane = 0.3f;
             camera.farClipPlane = 100000;
-            viewer.AddComponent<FlyCamera>().Terrain = terrain;
+
+            var terrain = new GameObject("Terrain").AddComponent<TerrainView>();
+            terrain.Camera = camera;
+            var session = new GameObject("Session").AddComponent<Session>();
+            session.Terrain = terrain;
+            var rover = new GameObject("Rover").AddComponent<RoverView>();
+            rover.Session = session;
+            var rig = viewer.AddComponent<CameraRig>();
+            rig.Terrain = terrain;
+            rig.Session = session;
+            rig.Rover = rover;
+            var hud = new GameObject("Hud").AddComponent<Hud>();
+            hud.Terrain = terrain;
+            hud.Session = session;
+            hud.Rig = rig;
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
         }

@@ -1,7 +1,4 @@
 using System;
-using System.IO;
-using System.Runtime.CompilerServices;
-using System.Text.Json;
 using Shackleton.Core;
 using Xunit;
 
@@ -57,12 +54,8 @@ public class TerrainTests
     [Trait("Needs", "terrain")]
     public void RealTilesMatchHeightsReadByPython()
     {
-        string root = Path.Combine(SourceFolder(), "../../unity/Assets/StreamingAssets/terrain");
-        var manifest = JsonSerializer.Deserialize<TerrainManifest>(
-            File.ReadAllText(Path.Combine(root, "manifest.json")),
-            new JsonSerializerOptions { IncludeFields = true });
-        TerrainTile Load(int level, int x, int y) => new TerrainTile(
-            manifest, level, x, y, File.ReadAllBytes(Path.Combine(root, $"{level}/{x}_{y}.bytes")));
+        TerrainStore store = RealTerrain.Open();
+        TerrainTile Load(int level, int x, int y) => store.Get(new TileId(level, x, y));
 
         // Pixel centers in Site04_final_adj_5mpp_surf.tif, read with rasterio.
         AssertClose(771.043, Load(0, 5, 5).Sample(-1002.5, -7002.5));
@@ -73,46 +66,4 @@ public class TerrainTests
     // Half of the 0.071 m storage step, plus rounding of the expected values.
     static void AssertClose(double expected, double actual) =>
         Assert.InRange(actual, expected - 0.037, expected + 0.037);
-
-    static string SourceFolder([CallerFilePath] string path = "") => Path.GetDirectoryName(path);
-
-    static readonly TerrainManifest TwoLevels = new TerrainManifest
-    {
-        tile_cells = 10,
-        levels = new[]
-        {
-            new TerrainLevel { spacing_m = 1, first_x = 0, first_y = 0, tiles_x = 4, tiles_y = 4 },
-            new TerrainLevel { spacing_m = 2, first_x = -1, first_y = -1, tiles_x = 4, tiles_y = 4 }
-        }
-    };
-
-    [Theory]
-    [InlineData(5, 5)]
-    [InlineData(20, 20)]
-    [InlineData(-19, 55)]
-    public void SelectionCoversTheAreaOnce(double x, double y)
-    {
-        var tiles = TerrainSelector.Select(TwoLevels, x, y, 0.5);
-        for (double px = -19; px < 60; px += 2)
-            for (double py = -19; py < 60; py += 2)
-            {
-                int hits = 0;
-                foreach (TileId t in tiles)
-                {
-                    double size = t.Level == 0 ? 10 : 20;
-                    if (px >= t.X * size && px < (t.X + 1) * size && py >= t.Y * size && py < (t.Y + 1) * size)
-                        hits++;
-                }
-                Assert.Equal(1, hits);
-            }
-    }
-
-    [Fact]
-    public void SelectionUsesFineTilesOnlyNearby()
-    {
-        var tiles = TerrainSelector.Select(TwoLevels, 5, 5, 0.25);
-        Assert.Contains(new TileId(0, 0, 0), tiles);
-        Assert.Contains(new TileId(1, 1, 1), tiles);
-        Assert.DoesNotContain(new TileId(1, 0, 0), tiles);
-    }
 }

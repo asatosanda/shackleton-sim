@@ -5,7 +5,9 @@
 See docs/design/terrain-import.md for the method and its limits.
 """
 import argparse
+import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -96,7 +98,9 @@ def write_level(output, index, level, heights, cells):
     its surface normals match its neighbors'.
     """
     low, high = float(heights.min()), float(heights.max())
-    step = (high - low) / 65535
+    # Multiples of 1/1024 m are exact in both JSON and binary, so every reader gets the same heights.
+    low = math.floor(low * 1024) / 1024
+    step = math.ceil((high - low) / 65535 * 1024) / 1024
     codes = np.rint((heights - low) / step).astype("<u2")
     folder = output / str(index)
     folder.mkdir(parents=True, exist_ok=True)
@@ -106,6 +110,14 @@ def write_level(output, index, level, heights, cells):
             x, y = level["first_tile"][0] + col, level["first_tile"][1] + row
             (folder / f"{x}_{y}.bytes").write_bytes(tile.tobytes())
     return {**level, "height_min_m": low, "height_step_m": step}
+
+
+def finest_digest(output, config, info):
+    """Identify the ground a recording was made on."""
+    digest = hashlib.sha256(json.dumps([config["origin_m"], info]).encode())
+    for path in sorted((output / "0").glob("*.bytes")):
+        digest.update(path.name.encode() + path.read_bytes())
+    return digest.hexdigest()[:16]
 
 
 def region_bounds(config):
@@ -133,6 +145,7 @@ def build(config, output=OUTPUT, data=DATA):
               for i, level in enumerate(config["levels"])]
     manifest = {
         "origin_x_m": config["origin_m"][0], "origin_y_m": config["origin_m"][1],
+        "digest": finest_digest(output, config, levels[0]),
         "tile_cells": config["tile_cells"], "moon_radius_m": 1737400.0,
         "levels": [{"spacing_m": l["spacing_m"],
                     "first_x": l["first_tile"][0], "first_y": l["first_tile"][1],
