@@ -62,7 +62,7 @@ blended border.
 | Check | Result |
 | --- | --- |
 | Tile heights against the rim map | Largest error 0.035 m, which is half a storage step |
-| Tile slopes against NASA's slope map | Median 0.10°, 99th percentile 0.34°, largest 0.53° |
+| Tile slopes against NASA's slope map | Median 0.10°, 99th percentile 0.34°, largest 0.56° |
 | Projection against PROJ | Within 0.001 m at four points |
 
 **What the slope check shows:** NASA's slope map was made from the same heights, so agreement
