@@ -27,12 +27,13 @@ def test_rim_weight_is_zero_at_the_edge_and_one_inside():
     assert weight[3, 3] == 1 and 0 < weight[1, 3] < 1
 
 
-def test_tiles_share_edges_and_round_to_half_a_step(tmp_path):
+def test_tiles_overlap_and_round_to_half_a_step(tmp_path):
     level = {"spacing_m": 5, "first_tile": [-1, 0], "tiles": [2, 1]}
-    heights = np.random.default_rng(1).uniform(-50, 90, (9, 17))
+    heights = np.random.default_rng(1).uniform(-50, 90, (11, 19))
     info = write_level(tmp_path, 0, level, heights, 8)
-    west, east = (np.frombuffer((tmp_path / "0" / f"{x}_0.bytes").read_bytes(), "<u2").reshape(9, 9)
+    west, east = (np.frombuffer((tmp_path / "0" / f"{x}_0.bytes").read_bytes(), "<u2").reshape(11, 11)
                   for x in (-1, 0))
-    np.testing.assert_array_equal(west[:, -1], east[:, 0])
+    # The shared edge and one sample either side of it appear in both tiles.
+    np.testing.assert_array_equal(west[:, -3:], east[:, :3])
     decoded = info["height_min_m"] + info["height_step_m"] * west
-    assert np.abs(decoded - heights[:, :9]).max() <= info["height_step_m"] / 2 + 1e-9
+    assert np.abs(decoded - heights[:, :11]).max() <= info["height_step_m"] / 2 + 1e-9

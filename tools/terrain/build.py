@@ -69,15 +69,17 @@ def rim_weight(xs, ys, box, blend):
     return ramp(ys, box[1], box[3])[:, None] * ramp(xs, box[0], box[2])[None, :]
 
 
-def level_axes(config, level):
+def level_axes(config, level, border=0):
     cells, spacing = config["tile_cells"], level["spacing_m"]
     return [config["origin_m"][a]
-            + (level["first_tile"][a] * cells + np.arange(level["tiles"][a] * cells + 1)) * spacing
+            + (level["first_tile"][a] * cells
+               + np.arange(-border, level["tiles"][a] * cells + 1 + border)) * spacing
             for a in (0, 1)]
 
 
 def level_heights(config, level, rim, region):
-    xs, ys = level_axes(config, level)
+    """Heights for a whole level, plus one extra sample on every side."""
+    xs, ys = level_axes(config, level, border=1)
     spacing = level["spacing_m"]
     finest = level_axes(config, config["levels"][0])
     box = (finest[0][0], finest[1][0], finest[0][-1], finest[1][-1])
@@ -88,7 +90,11 @@ def level_heights(config, level, rim, region):
 
 
 def write_level(output, index, level, heights, cells):
-    """Write tiles as little-endian uint16, south row first, sharing their edge samples."""
+    """Write tiles as little-endian uint16, south row first.
+
+    Each tile holds its own cells + 1 samples a side, plus a one-sample border so that
+    its surface normals match its neighbors'.
+    """
     low, high = float(heights.min()), float(heights.max())
     step = (high - low) / 65535
     codes = np.rint((heights - low) / step).astype("<u2")
@@ -96,7 +102,7 @@ def write_level(output, index, level, heights, cells):
     folder.mkdir(parents=True, exist_ok=True)
     for row in range(level["tiles"][1]):
         for col in range(level["tiles"][0]):
-            tile = codes[row * cells:(row + 1) * cells + 1, col * cells:(col + 1) * cells + 1]
+            tile = codes[row * cells:(row + 1) * cells + 3, col * cells:(col + 1) * cells + 3]
             x, y = level["first_tile"][0] + col, level["first_tile"][1] + row
             (folder / f"{x}_{y}.bytes").write_bytes(tile.tobytes())
     return {**level, "height_min_m": low, "height_step_m": step}
@@ -104,7 +110,7 @@ def write_level(output, index, level, heights, cells):
 
 def region_bounds(config):
     axes = [level_axes(config, level) for level in config["levels"]]
-    pad = 2 * max(level["spacing_m"] for level in config["levels"])
+    pad = 3 * max(level["spacing_m"] for level in config["levels"])
     return (min(a[0][0] for a in axes) - pad, min(a[1][0] for a in axes) - pad,
             max(a[0][-1] for a in axes) + pad, max(a[1][-1] for a in axes) + pad)
 

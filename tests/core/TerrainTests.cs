@@ -17,8 +17,16 @@ public class TerrainTests
         }
     };
 
-    // Codes 0, 1, 2 along the south edge, then 256, 257, 258, then 512, 513, 514.
-    static readonly byte[] Data = { 0, 0, 1, 0, 2, 0, 0, 1, 1, 1, 2, 1, 0, 2, 1, 2, 2, 2 };
+    // A 3 x 3 tile with its border: the code at row r and column c is 256 (r + 1) + c + 1.
+    static readonly byte[] Data = MakeTile();
+
+    static byte[] MakeTile()
+    {
+        var data = new byte[5 * 5 * 2];
+        for (int i = 0; i < 25; i++)
+            (data[2 * i], data[2 * i + 1]) = ((byte)(i % 5), (byte)(i / 5));
+        return data;
+    }
 
     [Fact]
     public void ReadsLittleEndianHeightsFromTheSouthWestCorner()
@@ -26,10 +34,11 @@ public class TerrainTests
         var tile = new TerrainTile(Small, 0, -1, 0, Data);
         Assert.Equal(90, tile.West);
         Assert.Equal(200, tile.South);
-        Assert.Equal(-10, tile.HeightAt(0, 0));
-        Assert.Equal(-9.5, tile.HeightAt(0, 1));
-        Assert.Equal(118, tile.HeightAt(1, 0));
-        Assert.Equal(-9.75 + 64, tile.Sample(92.5, 202.5), 9);
+        Assert.Equal(-10, tile.HeightAt(-1, -1));
+        Assert.Equal(118.5, tile.HeightAt(0, 0));
+        Assert.Equal(119, tile.HeightAt(0, 1));
+        Assert.Equal(246.5, tile.HeightAt(1, 0));
+        Assert.Equal(118.75 + 64, tile.Sample(92.5, 202.5), 9);
         Assert.Equal(tile.HeightAt(2, 2), tile.Sample(100, 210), 9);
     }
 
@@ -66,4 +75,44 @@ public class TerrainTests
         Assert.InRange(actual, expected - 0.037, expected + 0.037);
 
     static string SourceFolder([CallerFilePath] string path = "") => Path.GetDirectoryName(path);
+
+    static readonly TerrainManifest TwoLevels = new TerrainManifest
+    {
+        tile_cells = 10,
+        levels = new[]
+        {
+            new TerrainLevel { spacing_m = 1, first_x = 0, first_y = 0, tiles_x = 4, tiles_y = 4 },
+            new TerrainLevel { spacing_m = 2, first_x = -1, first_y = -1, tiles_x = 4, tiles_y = 4 }
+        }
+    };
+
+    [Theory]
+    [InlineData(5, 5)]
+    [InlineData(20, 20)]
+    [InlineData(-19, 55)]
+    public void SelectionCoversTheAreaOnce(double x, double y)
+    {
+        var tiles = TerrainSelector.Select(TwoLevels, x, y, 0.5);
+        for (double px = -19; px < 60; px += 2)
+            for (double py = -19; py < 60; py += 2)
+            {
+                int hits = 0;
+                foreach (TileId t in tiles)
+                {
+                    double size = t.Level == 0 ? 10 : 20;
+                    if (px >= t.X * size && px < (t.X + 1) * size && py >= t.Y * size && py < (t.Y + 1) * size)
+                        hits++;
+                }
+                Assert.Equal(1, hits);
+            }
+    }
+
+    [Fact]
+    public void SelectionUsesFineTilesOnlyNearby()
+    {
+        var tiles = TerrainSelector.Select(TwoLevels, 5, 5, 0.25);
+        Assert.Contains(new TileId(0, 0, 0), tiles);
+        Assert.Contains(new TileId(1, 1, 1), tiles);
+        Assert.DoesNotContain(new TileId(1, 0, 0), tiles);
+    }
 }

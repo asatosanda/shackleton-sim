@@ -1,6 +1,6 @@
 # Downloaded NASA data and generated terrain (rebuilt by tools/terrain)
 /data/
-/unity/Assets/StreamingAssets/terrain/
+/unity/Assets/StreamingAssets/
 # Python
 __pycache__/
 .venv/
@@ -17,3 +17,7 @@ obj/
 /unity/[Uu]ser[Ss]ettings/
 *.csproj.user
 *.ulf
+# Created by Shackleton > Create scene and by every build
+/unity/Assets/Scenes/
+/unity/Assets/Scenes.meta
+/unity/Assets/StreamingAssets.meta

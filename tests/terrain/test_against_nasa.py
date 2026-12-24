@@ -25,7 +25,8 @@ def load_level(tiles, index):
             name = f"{level['first_x'] + col}_{level['first_y'] + row}.bytes"
             codes = np.frombuffer((output / str(index) / name).read_bytes(), "<u2")
             heights[row * n:(row + 1) * n + 1, col * n:(col + 1) * n + 1] = (
-                level["height_min_m"] + level["height_step_m"] * codes.reshape(n + 1, n + 1))
+                level["height_min_m"]
+                + level["height_step_m"] * codes.reshape(n + 3, n + 3)[1:-1, 1:-1])
     return heights, level
 
 

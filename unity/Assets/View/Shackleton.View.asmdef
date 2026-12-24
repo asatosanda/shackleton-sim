@@ -1,0 +1,6 @@
+{
+    "name": "Shackleton.View",
+    "rootNamespace": "Shackleton.View",
+    "references": ["Shackleton.Core"],
+    "autoReferenced": true
+}

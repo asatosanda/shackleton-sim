@@ -1,0 +1,6 @@
+{
+    "name": "Shackleton.Editor",
+    "rootNamespace": "Shackleton.Editor",
+    "references": ["Shackleton.View"],
+    "includePlatforms": ["Editor"]
+}
