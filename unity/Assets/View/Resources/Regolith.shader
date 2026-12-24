@@ -81,10 +81,12 @@ Shader "Shackleton/Regolith"
             float4 frag(v2f i) : SV_Target
             {
                 float3 normal = normalize(i.normal), viewer = normalize(_WorldSpaceCameraPos - i.world);
-                float light = SoilReflectance(normal, _SunDirection, viewer);
+                float light = dot(normal, _SunDirection) > 0 ? SunVisible(i.map) : 0;
                 if (light > 0)
-                    light *= SunVisible(i.map) * RoverShadow(i.world);
-                light += SoilReflectance(normal, _Earth.xyz, viewer) * _Earth.w;
+                    light *= RoverShadow(i.world) * SoilReflectance(normal, _SunDirection, viewer);
+                // Earthshine is ten thousand times fainter, so work it out only when the exposure could show it.
+                if (_Earth.w * _Camera.x > 0.002)
+                    light += SoilReflectance(normal, _Earth.xyz, viewer) * _Earth.w;
                 return Expose(_Color.rgb * light, _Color.rgb, normal.y);
             }
             ENDCG

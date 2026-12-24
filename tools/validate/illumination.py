@@ -56,6 +56,8 @@ def compare(folder, spacing, margin=100):
     grid = load(folder, spacing)
     values, west, south, _ = grid
     size = (values.shape[0] - 1) * spacing
+    if spacing == 60:
+        margin = -30   # These points are NASA's pixel centers.
     bounds = (west + margin, south + margin, west + size - margin, south + size - margin)
     nasa, xs, ys = nasa_map("AVGVISIB_85S_060M_201608.TIF", bounds)
     dark, _, _ = nasa_map("LPSR_85S_060M_201608.TIF", bounds)
@@ -64,6 +66,7 @@ def compare(folder, spacing, margin=100):
 
 
 def summary(c):
+    bright = c["nasa"] > 0.6
     difference = c["ours"] - c["nasa"]
     ours_dark, nasa_dark = c["ours"] < DARK, c["nasa_dark"] > 0.5
     return {
@@ -71,6 +74,8 @@ def summary(c):
         "typical difference": np.median(np.abs(difference)),
         "95th percentile": np.percentile(np.abs(difference), 95),
         "correlation": np.corrcoef(c["ours"].ravel(), c["nasa"].ravel())[0, 1],
+        "brightest places, ours": c["ours"][bright].mean(),
+        "brightest places, NASA": c["nasa"][bright].mean(),
         "permanent shadow, ours": ours_dark.mean(),
         "permanent shadow, NASA": nasa_dark.mean(),
         "same dark or lit": (ours_dark == nasa_dark).mean(),
@@ -83,7 +88,7 @@ DARK = 0.0005
 
 if __name__ == "__main__":
     good = True
-    for spacing in (10, 40):
+    for spacing in (10, 40, 60):
         print(f"{spacing} m grid")
         result = summary(compare(DATA / "illumination/average", spacing))
         for name, value in result.items():

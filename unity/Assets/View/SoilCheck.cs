@@ -20,6 +20,7 @@ namespace Shackleton.View
             var material = new Material(Resources.Load<Shader>("SoilCheck"));
             var pixels = new Texture2D(Side, Side, TextureFormat.RGBAFloat, false, true);
             double worst = 0;
+            string where = "";
             foreach (int azimuth in new[] { 0, 5, 45, 90, 135, 180 })
             {
                 material.SetFloat("_Azimuth", azimuth * Mathf.Deg2Rad);
@@ -36,12 +37,16 @@ namespace Shackleton.View
                         double cosPhase = Math.Cos(a) * Math.Cos(b) + Math.Sin(a) * Math.Sin(b) * Math.Cos(azimuth * Math.PI / 180);
                         double model = Hapke.RadianceFactor(Math.Cos(a), Math.Cos(b), cosPhase);
                         double drawn = values[e * Side + i].r;
-                        worst = Math.Max(worst, Math.Abs(drawn - model));
+                        if (Math.Abs(drawn - model) > worst)
+                        {
+                            worst = Math.Abs(drawn - model);
+                            where = $"incidence {i + 0.5}, emission {e + 0.5}, azimuth {azimuth}";
+                        }
                         if (i == 30 && azimuth % 180 == 0 && e % 5 == 0)
                             Debug.Log(FormattableString.Invariant($"soil,{azimuth},{e + 0.5},{drawn:R},{model:R}"));
                     }
             }
-            Debug.Log(FormattableString.Invariant($"Soil check: largest difference {worst:E2} in radiance factor"));
+            Debug.Log(FormattableString.Invariant($"Soil check: largest difference {worst:E2} in radiance factor, at {where}"));
         }
     }
 }

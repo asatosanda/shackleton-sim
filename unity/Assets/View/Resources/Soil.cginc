@@ -27,7 +27,10 @@ float SoilReflectance(float3 normal, float3 light, float3 viewer)
     float2 c = float2(mu0, mu), s = max(sqrt(1 - c * c), 1e-4), slope = c / (s * tanRough);
     float2 e1 = exp(-2 / Pi * slope), e2 = exp(-slope * slope / Pi);
     float2 eta = chi * (c + s * tanRough * e2 / (2 - e1));
-    float cosPsi = clamp((cosPhase - mu0 * mu) / (s.x * s.y), -1, 1), sin2Half = (1 - cosPsi) / 2;
+    // Angle between the light and viewer as seen along the normal, from their flattened directions.
+    float3 flatLight = light - dot(normal, light) * normal, flatViewer = viewer - dot(normal, viewer) * normal;
+    float lengths = length(flatLight) * length(flatViewer);
+    float cosPsi = lengths < 1e-9 ? 1 : clamp(dot(flatLight, flatViewer) / lengths, -1, 1), sin2Half = (1 - cosPsi) / 2;
     float psi = acos(cosPsi), f = exp(-2 * sqrt(sin2Half / max(1e-6, 1 - sin2Half)));
     float2 effective;
     float ratio;

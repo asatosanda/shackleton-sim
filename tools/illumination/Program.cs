@@ -8,6 +8,7 @@ using Shackleton.Core;
 /// <summary>
 /// Averages sunlight over many moments and writes the grids for tools.validate.illumination.
 /// Usage: Illumination average OUTPUT [samples] | month OUTPUT YYYY-MM-DD | rays
+/// A fourth grid holds one point for each 60 m pixel of NASA's map, to show what finer terrain changes.
 /// </summary>
 static class Program
 {
@@ -45,36 +46,49 @@ static class Program
     static void Average(string folder, DateTime start, TimeSpan span, int samples)
     {
         var clock = Stopwatch.StartNew();
+        const int Coarse = 3, CoarseSide = 255;
         int workers = Environment.ProcessorCount;
-        Shadows[] shadows = new Shadows[workers];
+        var shadows = new Shadows[workers];
+        var grids = new ShadowGrid[workers][];
         for (int w = 0; w < workers; w++)
+        {
             shadows[w] = NewShadows();
-        var totals = shadows[0].Grids.Select(g => new long[g.Side * g.Side]).ToArray();
+            // NASA's pixel centers are at 30 m plus whole multiples of 60 m.
+            var coarse = new ShadowGrid(CoarseSide, 60, shadows[w].Grids[1]);
+            coarse.MoveTo(-8670, -14670);
+            for (int i = 0; i < coarse.Heights.Length; i++)
+                coarse.Heights[i] = (float)Height(shadows[w], coarse.West + i % CoarseSide * 60, coarse.South + i / CoarseSide * 60);
+            grids[w] = shadows[w].Grids.Append(coarse).ToArray();
+        }
+        var totals = grids[0].Select(g => new long[g.Side * g.Side]).ToArray();
         int next = -1;
         Parallel.For(0, workers, w =>
         {
-            uint[][] sums = shadows[w].Grids.Select(g => new uint[g.Side * g.Side]).ToArray();
+            uint[][] sums = grids[w].Select(g => new uint[g.Side * g.Side]).ToArray();
             for (int i; (i = System.Threading.Interlocked.Increment(ref next)) < samples;)
             {
-                shadows[w].Begin(sun.At(start + span * ((i + 0.5) / samples)));
+                SunState state = sun.At(start + span * ((i + 0.5) / samples));
+                shadows[w].Begin(state);
                 shadows[w].Finish();
-                for (int g = 0; g < 3; g++)
+                grids[w][Coarse].Begin(state);
+                grids[w][Coarse].Advance(CoarseSide);
+                for (int g = 0; g < grids[w].Length; g++)
                 {
-                    byte[] lit = shadows[w].Grids[g].Lit;
+                    byte[] lit = grids[w][g].Lit;
                     uint[] sum = sums[g];
                     for (int k = 0; k < lit.Length; k++)
                         sum[k] += lit[k];
                 }
             }
             lock (totals)
-                for (int g = 0; g < 3; g++)
+                for (int g = 0; g < sums.Length; g++)
                     for (int k = 0; k < sums[g].Length; k++)
                         totals[g][k] += sums[g][k];
         });
         Directory.CreateDirectory(folder);
-        for (int g = 0; g < 3; g++)
+        for (int g = 0; g < totals.Length; g++)
         {
-            ShadowGrid grid = shadows[0].Grids[g];
+            ShadowGrid grid = grids[0][g];
             float[] mean = totals[g].Select(t => (float)(t / 255.0 / samples)).ToArray();
             var bytes = new byte[mean.Length * 4];
             Buffer.BlockCopy(mean, 0, bytes, 0, bytes.Length);

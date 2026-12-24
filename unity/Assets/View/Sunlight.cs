@@ -26,7 +26,7 @@ namespace Shackleton.View
         public SunState State { get; private set; }
         public bool Ready { get; private set; }
         /// <summary>Camera exposure in stops. Zero shows a white, fully lit surface as white.</summary>
-        public float Exposure { get; set; } = 3;
+        public float Exposure { get; set; } = 3.5f;
         /// <summary>Unphysical light for finding the way in the dark.</summary>
         public bool HelperLight { get; set; }
 
@@ -38,7 +38,12 @@ namespace Shackleton.View
         Transform disk;
         bool nearValid;
 
-        void Awake() => SetSoil();
+        void Awake()
+        {
+            SetSoil();
+            // Nothing is drawn until the first shadows are ready.
+            Terrain.Camera.cullingMask = 0;
+        }
 
         IEnumerator Start()
         {
@@ -120,6 +125,7 @@ namespace Shackleton.View
                 if (sunMoved)
                     Apply(wanted);
                 Ready = true;
+                Terrain.Camera.cullingMask = ~0;
                 yield return null;
             }
         }

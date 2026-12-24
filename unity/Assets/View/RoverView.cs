@@ -80,7 +80,7 @@ namespace Shackleton.View
             const float floor = (float)RoverSpec.GroundClearance, mast = (float)RoverSpec.MastHeight;
             var gold = new Color(0.75f, 0.55f, 0.25f);
             var panel = new Color(0.08f, 0.10f, 0.25f);
-            var metal = new Color(0.6f, 0.6f, 0.62f);
+            var metal = new Color(0.45f, 0.45f, 0.47f);
             Box("Body", new Vector3(0, floor + height / 2, 0), new Vector3(width, height, length), gold);
             Box("Panel_L", new Vector3(-width / 2 - 0.02f, floor + height, 0), new Vector3(0.03f, 0.9f, length), panel);
             Box("Panel_R", new Vector3(width / 2 + 0.02f, floor + height, 0), new Vector3(0.03f, 0.9f, length), panel);
