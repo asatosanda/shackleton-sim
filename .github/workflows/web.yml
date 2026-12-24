@@ -3,7 +3,7 @@ on:
   push:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: web-${{ github.ref }}
   cancel-in-progress: true
@@ -40,8 +40,20 @@ jobs:
           buildName: web
           versioning: None
           allowDirtyBuild: true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web
-          path: build/WebGL/web
-          if-no-files-found: error
+      # Publishes the player as the only commit on gh-pages, so old builds do not pile up.
+      - name: Publish to the gh-pages branch
+        if: github.ref_name == 'main' || startsWith(github.ref_name, 'milestone-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(mktemp -d)
+          cp -r build/WebGL/web/. "$site"
+          test -f "$site/index.html"
+          touch "$site/.nojekyll"
+          cd "$site"
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Web build of $GITHUB_SHA"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages
