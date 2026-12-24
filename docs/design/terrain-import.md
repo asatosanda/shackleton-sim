@@ -12,8 +12,9 @@
 | 2 | 20 m | 41 × 41 km | Rim map averaged inside, regional map outside |
 | 3 | 40 m | 82 × 82 km | Both, averaged |
 
-Each tile has 257 × 257 heights and shares its edge samples with its neighbors. One tile
-covers the same ground as four tiles of the level below.
+Each tile covers 256 × 256 cells, so it has 257 × 257 heights and shares its edges with its
+neighbors. A one-sample border is stored around it so that shading matches across the edge. One
+tile covers the same ground as four tiles of the next finer level.
 
 ## Method
 
@@ -35,6 +36,12 @@ level 0 is 0.071 m.
 
 **Download.** The regional file is 2.7 GB. The importer reads its index and fetches only the
 pieces it needs, about 50 MB.
+
+**Drawing.** `TerrainSelector` starts from the coarsest tiles and splits a tile into its four
+children when the start point is closer to it than one tile width. The scene draws 139 tiles.
+Level 0 uses every height, and the other levels use every second one. A strip hangs below each
+tile's edge to hide gaps between levels. The choice of tiles is fixed for now, and following the
+camera is part of milestone 2.
 
 ## Source
 
