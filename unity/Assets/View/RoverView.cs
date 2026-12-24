@@ -14,11 +14,14 @@ namespace Shackleton.View
 
         public Session Session;
 
+        // The rover's shape as ten boxes, which the ground shader uses for its shadow.
+        readonly List<Vector4> shadowCenters = new List<Vector4>(), shadowHalfSizes = new List<Vector4>();
         readonly List<Transform> wheels = new List<Transform>();
         Material material;
 
         void Start()
         {
+            SetShadowShape();
             var model = Resources.Load<GameObject>("Rover");
             if (model != null)
             {
@@ -37,9 +40,37 @@ namespace Shackleton.View
                 return;
             Session.GetPose(out Vector3 position, out Quaternion rotation);
             transform.SetPositionAndRotation(position, rotation);
+            Shader.SetGlobalMatrix("_ToRover", transform.worldToLocalMatrix);
+            RoverState s = Session.State;
+            Shader.SetGlobalVector("_MapShift", new Vector2((float)(s.X - TerrainView.StartX) - position.x,
+                                                            (float)(s.Y - TerrainView.StartY) - position.z));
             float angle = (float)(Session.State.Speed / RoverSpec.WheelRadius) * Time.deltaTime * Mathf.Rad2Deg;
             foreach (Transform wheel in wheels)
                 wheel.Rotate(angle, 0, 0, Space.Self);
+        }
+
+        void SetShadowShape()
+        {
+            const float length = (float)RoverSpec.BodyLength, width = (float)RoverSpec.BodyWidth, height = (float)RoverSpec.BodyHeight;
+            const float floor = (float)RoverSpec.GroundClearance, mast = (float)RoverSpec.MastHeight;
+            const float radius = (float)RoverSpec.WheelRadius;
+            Add(new Vector3(0, floor + height / 2, 0), new Vector3(width, height, length));
+            Add(new Vector3(-width / 2 - 0.02f, floor + height, 0), new Vector3(0.03f, 0.9f, length));
+            Add(new Vector3(width / 2 + 0.02f, floor + height, 0), new Vector3(0.03f, 0.9f, length));
+            Add(new Vector3(0, floor + height, -length / 2 - 0.02f), new Vector3(width, 0.9f, 0.03f));
+            Add(new Vector3(0, (floor + height + mast) / 2, length / 2 - 0.15f), new Vector3(0.07f, mast - floor - height, 0.07f));
+            Add(new Vector3(0, mast, length / 2 - 0.12f), new Vector3(0.4f, 0.14f, 0.14f));
+            for (int i = 0; i < 4; i++)
+                Add(new Vector3((i % 2 * 2 - 1) * (float)RoverSpec.Track / 2, radius, (1 - i / 2 * 2) * (float)RoverSpec.Wheelbase / 2),
+                    new Vector3((float)RoverSpec.WheelWidth, 1.8f * radius, 1.8f * radius));
+            Shader.SetGlobalVectorArray("_RoverCenters", shadowCenters);
+            Shader.SetGlobalVectorArray("_RoverHalfSizes", shadowHalfSizes);
+
+            void Add(Vector3 center, Vector3 size)
+            {
+                shadowCenters.Add(center);
+                shadowHalfSizes.Add(size / 2);
+            }
         }
 
         void BuildStandIn()

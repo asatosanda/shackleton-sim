@@ -73,6 +73,30 @@ namespace Shackleton.Core
             return sum;
         }
 
+        /// <summary>Adds every crater to a square grid of heights, south row first.</summary>
+        public static void AddTo(double[] grid, int width, double west, double south, double spacing)
+        {
+            var craters = new List<Crater>();
+            double size = (width - 1) * spacing;
+            Find(west, south, west + size, south + size, craters);
+            foreach (Crater c in craters)
+            {
+                double weight = Visibility(c.Radius, spacing), reach = 2 * c.Radius;
+                if (weight == 0)
+                    continue;
+                int firstRow = Clamp((c.Y - reach - south) / spacing), lastRow = Clamp((c.Y + reach - south) / spacing + 1);
+                int firstCol = Clamp((c.X - reach - west) / spacing), lastCol = Clamp((c.X + reach - west) / spacing + 1);
+                for (int row = firstRow; row <= lastRow; row++)
+                    for (int col = firstCol; col <= lastCol; col++)
+                    {
+                        double dx = west + col * spacing - c.X, dy = south + row * spacing - c.Y;
+                        grid[row * width + col] += weight * c.Height(dx * dx + dy * dy);
+                    }
+            }
+
+            int Clamp(double index) => (int)Math.Max(0, Math.Min(width - 1, index));
+        }
+
         /// <summary>Lists every crater that can affect a rectangle.</summary>
         public static void Find(double west, double south, double east, double north, List<Crater> found)
         {

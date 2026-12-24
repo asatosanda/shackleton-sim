@@ -1,32 +1,40 @@
-// Placeholder soil: Lambert shading from one sun, plus a little fill so slopes facing away
-// stay readable. The published lunar soil model replaces this in milestone 3.
+// The ground: Hapke soil lit by the Sun and faintly by Earth, with terrain and rover shadows.
 Shader "Shackleton/Regolith"
 {
     Properties
     {
-        _Color ("Color", Color) = (0.42, 0.41, 0.40, 1)
-        _Fill ("Fill light", Range(0, 0.2)) = 0.03
+        _Color ("Tint", Color) = (1, 0.98, 0.95, 1)
     }
     SubShader
     {
         Tags { "RenderType" = "Opaque" }
+        // Patches are drawn nearest first, so where distant depths round to the same value the nearer one stays.
+        ZTest Less
         Pass
         {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnityCG.cginc"
+            #include "Soil.cginc"
+            #include "Sunlight.cginc"
 
             float4 _Color;
-            float _Fill;
-            float3 _SunDirection;
             float4 _Viewer;   // Scene x and z, then height above the ground squared.
             float4 _Blend;    // Distances where blending to the coarser level starts and ends.
+
+            // The rover as boxes, for its shadow on the ground.
+            #define ROVER_BOXES 10
+            float4x4 _ToRover;
+            float4 _RoverCenters[ROVER_BOXES], _RoverHalfSizes[ROVER_BOXES];
 
             struct v2f
             {
                 float4 position : SV_POSITION;
                 float3 normal : TEXCOORD0;
+                float3 world : TEXCOORD1;
+                float2 map : TEXCOORD2;
             };
 
             struct appdata
@@ -34,6 +42,7 @@ Shader "Shackleton/Regolith"
                 float4 vertex : POSITION;
                 float3 normal : NORMAL;
                 float4 coarse : TEXCOORD0;   // Normal and height offset of the coarser level.
+                float2 map : TEXCOORD1;      // Map position relative to the start.
             };
 
             v2f vert(appdata v)
@@ -45,13 +54,38 @@ Shader "Shackleton/Regolith"
                 v2f o;
                 o.position = mul(UNITY_MATRIX_VP, float4(world, 1));
                 o.normal = lerp(v.normal, v.coarse.xyz, blend);
+                o.world = world;
+                o.map = v.map;
                 return o;
+            }
+
+            float RoverShadow(float3 world)
+            {
+                float3 from = mul(_ToRover, float4(world, 1)).xyz;
+                float3 ray = mul((float3x3)_ToRover, _SunDirection);
+                // Skip ground whose path to the Sun passes far from the rover.
+                float3 miss = from - ray * dot(from, ray);
+                if (dot(miss, miss) > 9 || dot(from, ray) > 3)
+                    return 1;
+                float3 inverse = 1 / (abs(ray) < 1e-5 ? 1e-5 : ray);
+                for (int k = 0; k < ROVER_BOXES; k++)
+                {
+                    float3 middle = (_RoverCenters[k].xyz - from) * inverse, half3 = abs(inverse) * _RoverHalfSizes[k].xyz;
+                    float3 enter = middle - half3, leave = middle + half3;
+                    if (max(enter.x, max(enter.y, enter.z)) < min(leave.x, min(leave.y, leave.z)) && min(leave.x, min(leave.y, leave.z)) > 0)
+                        return 0;
+                }
+                return 1;
             }
 
             float4 frag(v2f i) : SV_Target
             {
-                float light = saturate(dot(normalize(i.normal), _SunDirection));
-                return float4(_Color.rgb * (light * 2.5 + _Fill), 1);
+                float3 normal = normalize(i.normal), viewer = normalize(_WorldSpaceCameraPos - i.world);
+                float light = SoilReflectance(normal, _SunDirection, viewer);
+                if (light > 0)
+                    light *= SunVisible(i.map) * RoverShadow(i.world);
+                light += SoilReflectance(normal, _Earth.xyz, viewer) * _Earth.w;
+                return Expose(_Color.rgb * light, _Color.rgb, normal.y);
             }
             ENDCG
         }

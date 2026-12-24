@@ -30,7 +30,8 @@ def main():
     unity = unity_path()
     if not os.path.exists(unity):
         sys.exit(f"Unity was not found at {unity}. Set UNITY to the path of the editor.")
-    subprocess.run([sys.executable, "-m", "tools.terrain.build"], cwd=ROOT, check=True)
+    for step in ("tools.terrain.build", "tools.sun.ephemeris"):
+        subprocess.run([sys.executable, "-m", step], cwd=ROOT, check=True)
     subprocess.run([unity, "-batchmode", "-quit", "-projectPath", PROJECT, "-buildTarget", "WebGL",
                     "-executeMethod", "Shackleton.Editor.Builder.Web", "-customBuildPath", OUTPUT,
                     "-logFile", "-"], check=True)

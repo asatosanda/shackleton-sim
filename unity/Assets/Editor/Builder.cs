@@ -23,10 +23,13 @@ namespace Shackleton.Editor
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             camera.nearClipPlane = 0.3f;
-            camera.farClipPlane = 100000;
+            camera.farClipPlane = 400000;
 
             var terrain = new GameObject("Terrain").AddComponent<TerrainView>();
             terrain.Camera = camera;
+            var sunlight = new GameObject("Sunlight").AddComponent<Sunlight>();
+            sunlight.Terrain = terrain;
+            sunlight.gameObject.AddComponent<SoilCheck>();
             var session = new GameObject("Session").AddComponent<Session>();
             session.Terrain = terrain;
             var rover = new GameObject("Rover").AddComponent<RoverView>();
@@ -35,10 +38,12 @@ namespace Shackleton.Editor
             rig.Terrain = terrain;
             rig.Session = session;
             rig.Rover = rover;
+            rig.Sunlight = sunlight;
             var hud = new GameObject("Hud").AddComponent<Hud>();
             hud.Terrain = terrain;
             hud.Session = session;
             hud.Rig = rig;
+            hud.Sunlight = sunlight;
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
@@ -48,6 +53,8 @@ namespace Shackleton.Editor
         {
             if (!File.Exists("Assets/StreamingAssets/terrain/manifest.json"))
                 throw new BuildFailedException("Terrain is missing. Run: python -m tools.terrain.build");
+            if (!File.Exists("Assets/StreamingAssets/sun.bytes"))
+                throw new BuildFailedException("The sun table is missing. Run: python -m tools.sun.ephemeris");
 
             CreateScene();
             PlayerSettings.companyName = "Asato Sanda";

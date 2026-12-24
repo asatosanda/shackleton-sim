@@ -21,12 +21,20 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: data
-          key: nasa-${{ hashFiles('tools/terrain/config.json', 'tools/terrain/fetch.py') }}
+          key: nasa-${{ hashFiles('tools/terrain/config.json', 'tools/terrain/fetch.py', 'tools/sun/ephemeris.py', 'tools/validate/illumination.py') }}
       - name: Build terrain
         run: python -m tools.terrain.build
+      - name: Build sun table
+        run: python -m tools.sun.ephemeris
       - name: Terrain tests
         run: python -m pytest -s
       - name: Core tests
         run: dotnet test tests/core
       - name: Replay tool builds
         run: dotnet build tools/replay
+      - name: Shadows agree with ray marching
+        run: dotnet run -c Release --project tools/illumination -- rays
+      - name: Sunlight agrees with NASA's maps
+        run: |
+          dotnet run -c Release --project tools/illumination -- average data/illumination/average 1000
+          python -m tools.validate.illumination

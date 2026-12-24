@@ -1,4 +1,4 @@
-"""Compare the finished tiles with NASA's maps. Downloads about 150 MB on first run."""
+"""Compare the finished tiles with NASA's maps. Downloads about 250 MB on first run."""
 import json
 
 import numpy as np
@@ -59,7 +59,7 @@ def test_slopes_match_nasas_slope_map(tiles):
     assert np.percentile(error, 99) < 0.6
 
 
-@pytest.mark.parametrize("index", [1, 2, 3])
+@pytest.mark.parametrize("index", [1, 2, 3, 4, 5])
 def test_levels_agree_with_each_other(tiles, index):
     """A coarse level should follow the finer one closely where both exist."""
     fine, f = load_level(tiles, index - 1)

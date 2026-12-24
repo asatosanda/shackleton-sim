@@ -33,11 +33,13 @@ public class PatchTests
     {
         TileId id = PatchAt(level, X, Y);
         Patch left = Patch.Build(Store, Frame, id), right = Patch.Build(Store, Frame, new TileId(level, id.X + 1, id.Y));
+        // Patches 20 km wide and up bend enough with the Moon to differ slightly in direction.
+        double crease = level < 6 ? 0.002 : 0.005;
         for (int row = 0; row < Patch.Side; row++)
         {
             Assert.True((Vertex(left, row, Patch.Cells) - Vertex(right, row, 0)).Length < 0.002 * Math.Max(1, Patch.Spacing(Store.Manifest, level) / 10));
             for (int k = 0; k < 3; k++)
-                Assert.InRange(left.Normals[(row * Patch.Side + Patch.Cells) * 3 + k] - right.Normals[row * Patch.Side * 3 + k], -0.002, 0.002);
+                Assert.InRange(left.Normals[(row * Patch.Side + Patch.Cells) * 3 + k] - right.Normals[row * Patch.Side * 3 + k], -crease, crease);
         }
     }
 
@@ -55,7 +57,7 @@ public class PatchTests
             {
                 Vec3 blended = Vertex(fine, row, col) + new Vec3(0, 0, fine.CoarseOffsets[row * Patch.Side + col]);
                 Vec3 expected = Vertex(coarse, row / 2 + (id.Y & 1) * Patch.Cells / 2, col / 2 + (id.X & 1) * Patch.Cells / 2);
-                Assert.InRange((blended - expected).Length, 0, 0.02);
+                Assert.InRange((blended - expected).Length, 0, 0.02 * Math.Max(1, Patch.Spacing(Store.Manifest, level) / 40));
             }
     }
 

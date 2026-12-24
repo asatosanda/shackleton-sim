@@ -46,9 +46,7 @@ namespace Shackleton.View
         {
             material = new Material(Resources.Load<Shader>("Regolith"));
             Frame = new LocalFrame(StartX, StartY);
-            // A fixed, artificial sun. The real sun position arrives in milestone 3.
-            Shader.SetGlobalVector("_SunDirection", Quaternion.Euler(-12, 215, 0) * Vector3.forward);
-            yield return Fetch("manifest.json", bytes =>
+            yield return Fetch("terrain/manifest.json", bytes =>
             {
                 Store = new TerrainStore(JsonUtility.FromJson<TerrainManifest>(Encoding.UTF8.GetString(bytes)));
                 selector = new PatchSelector(Store);
@@ -120,7 +118,7 @@ namespace Shackleton.View
             if (Store.Get(id) != null)
                 return false;
             if (downloads < ParallelDownloads && requested.Add(id))
-                StartCoroutine(Fetch($"{id}.bytes", bytes => Store.Add(id, bytes)));
+                StartCoroutine(Fetch($"terrain/{id}.bytes", bytes => Store.Add(id, bytes)));
             return true;
         }
 
@@ -136,13 +134,14 @@ namespace Shackleton.View
             }
         }
 
-        IEnumerator Fetch(string name, Action<byte[]> use)
+        /// <summary>Reads a file from StreamingAssets.</summary>
+        public IEnumerator Fetch(string name, Action<byte[]> use)
         {
             string root = Application.streamingAssetsPath;
             if (!root.Contains("://"))
                 root = "file://" + root;
             downloads++;
-            using (UnityWebRequest request = UnityWebRequest.Get($"{root}/terrain/{name}"))
+            using (UnityWebRequest request = UnityWebRequest.Get($"{root}/{name}"))
             {
                 yield return request.SendWebRequest();
                 downloads--;

@@ -55,10 +55,13 @@ namespace Shackleton.Core
                                up.X * right.Y - up.Y * right.X);
         }
 
+        /// <summary>Turns a Moon-fixed direction into this frame.</summary>
+        public Vec3 DirectionToLocal(Vec3 d) => new Vec3(Vec3.Dot(d, right), Vec3.Dot(d, forward), Vec3.Dot(d, up));
+
         public Vec3 ToLocal(double mapX, double mapY, double height)
         {
             Vec3 d = PolarMap.ToMoonFixed(mapX, mapY, height) - origin;
-            return new Vec3(Vec3.Dot(d, right), Vec3.Dot(d, forward), Vec3.Dot(d, up));
+            return DirectionToLocal(d);
         }
     }
 }

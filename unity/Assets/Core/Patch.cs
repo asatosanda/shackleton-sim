@@ -1,16 +1,15 @@
 using System;
-using System.Collections.Generic;
 
 namespace Shackleton.Core
 {
     /// <summary>
-    /// One drawn square of ground: 64 x 64 cells at any level. Levels 0 to 3 have the spacing of the
+    /// One drawn square of ground: 64 x 64 cells at any level. Levels 0 to 5 have the spacing of the
     /// NASA tiles, higher levels skip samples, and negative levels add small craters.
     /// </summary>
     public sealed class Patch
     {
         public const int Cells = 64, Side = Cells + 1;
-        public const int FinestLevel = -4, CoarsestLevel = 5;
+        public const int FinestLevel = -4, CoarsestLevel = 7;
 
         public readonly TileId Id;
         /// <summary>Center in the local frame. Positions are relative to it.</summary>
@@ -25,7 +24,7 @@ namespace Shackleton.Core
         /// <summary>The NASA tile that holds a patch's heights.</summary>
         public static TileId Source(TileId patch)
         {
-            int level = Math.Max(0, Math.Min(3, patch.Level));
+            int level = Math.Max(0, Math.Min(5, patch.Level));
             // A NASA tile is 256 cells wide, so it holds 4 patches a side at its own level.
             int shift = level + 2 - patch.Level;
             return new TileId(level, patch.X >> shift, patch.Y >> shift);
@@ -119,31 +118,8 @@ namespace Shackleton.Core
                 for (int row = 0, i = 0; row < width; row++)
                     for (int col = 0; col < width; col++, i++)
                         grid[i] = tile.Smooth(west + col * spacing, south + row * spacing);
-                AddCraters(west, south);
+                Craters.AddTo(grid, width, west, south, spacing);
             }
-
-            void AddCraters(double west, double south)
-            {
-                var craters = new List<Crater>();
-                double size = (width - 1) * spacing;
-                Craters.Find(west, south, west + size, south + size, craters);
-                foreach (Crater c in craters)
-                {
-                    double weight = Craters.Visibility(c.Radius, spacing), reach = 2 * c.Radius;
-                    if (weight == 0)
-                        continue;
-                    int firstRow = Clamp((c.Y - reach - south) / spacing), lastRow = Clamp((c.Y + reach - south) / spacing + 1);
-                    int firstCol = Clamp((c.X - reach - west) / spacing), lastCol = Clamp((c.X + reach - west) / spacing + 1);
-                    for (int row = firstRow; row <= lastRow; row++)
-                        for (int col = firstCol; col <= lastCol; col++)
-                        {
-                            double dx = west + col * spacing - c.X, dy = south + row * spacing - c.Y;
-                            grid[row * width + col] += weight * c.Height(dx * dx + dy * dy);
-                        }
-                }
-            }
-
-            int Clamp(double index) => (int)Math.Max(0, Math.Min(width - 1, index));
 
             double At(int row, int col) => grid[(row + 1) * width + col + 1];
 

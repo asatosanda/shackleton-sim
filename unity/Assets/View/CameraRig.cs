@@ -1,3 +1,4 @@
+using System;
 using Shackleton.Core;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace Shackleton.View
         public TerrainView Terrain;
         public Session Session;
         public RoverView Rover;
+        public Sunlight Sunlight;
 
         public bool Flying { get; private set; }
 
@@ -30,6 +32,8 @@ namespace Shackleton.View
                 Session.ToggleRecording();
             if (Input.GetKeyDown(KeyCode.P))
                 Session.Replay();
+
+            Light();
 
             float forward = Axis(KeyCode.W, KeyCode.S), side = Axis(KeyCode.D, KeyCode.A);
             Session.Input = Flying ? default : new RoverInput((int)(forward * 100), (int)(side * 100));
@@ -68,6 +72,18 @@ namespace Shackleton.View
                 pitch = Mathf.Clamp(pitch - moved.y * DegreesPerPixel, -60, 85);
             }
             zoom = Mathf.Clamp(zoom * Mathf.Pow(0.9f, Input.mouseScrollDelta.y), 3, 60);
+        }
+
+        void Light()
+        {
+            // Hold to move time: 6 hours per second, or 3 days per second with Shift.
+            float hours = Axis(KeyCode.Period, KeyCode.Comma) * (Input.GetKey(KeyCode.LeftShift) ? 72 : 6);
+            if (hours != 0)
+                Sunlight.MoveTime(TimeSpan.FromHours(hours * Time.deltaTime));
+            float stops = Axis(KeyCode.RightBracket, KeyCode.LeftBracket) * 3 * Time.deltaTime;
+            Sunlight.Exposure = Mathf.Clamp(Sunlight.Exposure + stops, -2, 18);
+            if (Input.GetKeyDown(KeyCode.F))
+                Sunlight.HelperLight = !Sunlight.HelperLight;
         }
 
         void Switch()

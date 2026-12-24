@@ -2,3 +2,5 @@ numpy==2.5.3
 rasterio==1.5.2
 tifffile==2026.12.12
 pytest==9.1.1
+spiceypy==8.4.0
+ephem==4.2.1

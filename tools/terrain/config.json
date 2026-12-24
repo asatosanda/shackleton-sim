@@ -12,6 +12,10 @@
     "url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
     "size": 2696082051
   },
+  "far": {
+    "url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
+    "size": 189158392
+  },
   "origin_m": [-8677.5, -14677.5],
   "tile_cells": 256,
   "blend_m": 640,
@@ -19,6 +23,8 @@
     { "spacing_m": 5, "first_tile": [0, 0], "tiles": [12, 12] },
     { "spacing_m": 10, "first_tile": [0, 0], "tiles": [6, 6] },
     { "spacing_m": 20, "first_tile": [-2, -2], "tiles": [8, 8] },
-    { "spacing_m": 40, "first_tile": [-4, -4], "tiles": [8, 8] }
+    { "spacing_m": 40, "first_tile": [-4, -4], "tiles": [8, 8] },
+    { "spacing_m": 80, "first_tile": [-4, -4], "tiles": [8, 8], "source": "far" },
+    { "spacing_m": 160, "first_tile": [-4, -4], "tiles": [8, 8], "source": "far" }
   ]
 }

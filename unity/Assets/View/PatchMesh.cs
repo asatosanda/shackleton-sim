@@ -25,19 +25,28 @@ namespace Shackleton.View
                 coarse[i].w = patch.CoarseOffsets[i];
                 normals[i] = ToScene(patch.Normals, i);
             }
-            float drop = (float)(4 * Patch.Spacing(manifest, patch.Id.Level)) + 0.5f;
+            // Map position relative to the start, for looking up shadows.
+            var map = new Vector2[count];
+            double spacing = Patch.Spacing(manifest, patch.Id.Level);
+            double west = manifest.origin_x_m + patch.Id.X * (double)Cells * spacing - TerrainView.StartX;
+            double south = manifest.origin_y_m + patch.Id.Y * (double)Cells * spacing - TerrainView.StartY;
+            for (int i = 0; i < Side * Side; i++)
+                map[i] = new Vector2((float)(west + i % Side * spacing), (float)(south + i / Side * spacing));
+            float drop = (float)(4 * spacing) + 0.5f;
             for (int k = 0; k < Skirt; k++)
             {
                 int i = Side * Side + k, top = Edge(k);
                 positions[i] = positions[top] + Vector3.down * drop;
                 normals[i] = normals[top];
                 coarse[i] = coarse[top];
+                map[i] = map[top];
             }
 
             var mesh = new Mesh { name = patch.Id.ToString() };
             mesh.SetVertices(positions);
             mesh.SetNormals(normals);
             mesh.SetUVs(0, coarse);
+            mesh.SetUVs(1, map);
             mesh.SetIndices(Triangles, MeshTopology.Triangles, 0);
             mesh.UploadMeshData(true);
             return mesh;

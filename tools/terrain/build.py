@@ -79,10 +79,12 @@ def level_axes(config, level, border=0):
             for a in (0, 1)]
 
 
-def level_heights(config, level, rim, region):
+def level_heights(config, level, rim, region, far):
     """Heights for a whole level, plus one extra sample on every side."""
     xs, ys = level_axes(config, level, border=1)
     spacing = level["spacing_m"]
+    if level.get("source") == "far":
+        return far.coarsen(round(spacing / far.spacing)).sample(xs, ys)
     finest = level_axes(config, config["levels"][0])
     box = (finest[0][0], finest[1][0], finest[0][-1], finest[1][-1])
     weight = rim_weight(xs, ys, box, config["blend_m"])
@@ -120,9 +122,11 @@ def finest_digest(output, config, info):
     return digest.hexdigest()[:16]
 
 
-def region_bounds(config):
-    axes = [level_axes(config, level) for level in config["levels"]]
-    pad = 3 * max(level["spacing_m"] for level in config["levels"])
+def source_bounds(config, source):
+    """The area needed from "region" or "far", with room for the border."""
+    levels = [level for level in config["levels"] if level.get("source", "region") == source]
+    axes = [level_axes(config, level) for level in levels]
+    pad = 3 * max(level["spacing_m"] for level in levels)
     return (min(a[0][0] for a in axes) - pad, min(a[1][0] for a in axes) - pad,
             max(a[0][-1] for a in axes) + pad, max(a[1][-1] for a in axes) + pad)
 
@@ -130,17 +134,18 @@ def region_bounds(config):
 def fetch_sources(config, data=DATA):
     rim = {name: fetch_whole(config["rim"]["base_url"] + name, data / name, digest)
            for name, digest in config["rim"]["files"].items()}
-    region = config["region"]
-    path = fetch_window(region["url"], data / Path(region["url"]).name, region["size"],
-                        region_bounds(config))
-    return rim[config["rim"]["height"]], rim[config["rim"]["slope"]], path
+    wide = [fetch_window(config[name]["url"], data / Path(config[name]["url"]).name,
+                         config[name]["size"], source_bounds(config, name))
+            for name in ("region", "far")]
+    return rim[config["rim"]["height"]], rim[config["rim"]["slope"]], *wide
 
 
 def build(config, output=OUTPUT, data=DATA):
-    rim_path, _, region_path = fetch_sources(config, data)
+    rim_path, _, region_path, far_path = fetch_sources(config, data)
     rim = Raster.read(rim_path)
-    region = Raster.read(region_path, region_bounds(config))
-    levels = [write_level(output, i, level, level_heights(config, level, rim, region),
+    region = Raster.read(region_path, source_bounds(config, "region"))
+    far = Raster.read(far_path, source_bounds(config, "far"))
+    levels = [write_level(output, i, level, level_heights(config, level, rim, region, far),
                           config["tile_cells"])
               for i, level in enumerate(config["levels"])]
     manifest = {
