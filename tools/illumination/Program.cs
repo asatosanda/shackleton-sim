@@ -12,7 +12,7 @@ using Shackleton.Core;
 /// </summary>
 static class Program
 {
-    static readonly string Assets = Path.Combine(FindRoot(), "unity/Assets/StreamingAssets");
+    static readonly string Assets = Path.Combine(DiskTerrain.Root, "unity/Assets/StreamingAssets");
     static TerrainStore store;
     static SunTable sun;
 
@@ -104,6 +104,10 @@ static class Program
     static int CompareWithRays()
     {
         Shadows shadows = NewShadows();
+        // The simulation's own check for one point, compared with the same rays.
+        var sky = new Sky(sun, shadows);
+        int skySame = 0;
+        double skyTotal = 0;
         var random = new Random(1);
         int points = 0, same = 0, opposite = 0;
         double total = 0;
@@ -120,7 +124,10 @@ static class Program
             {
                 int col = random.Next(rim.Side), row = random.Next(rim.Side);
                 double swept = rim.Lit[row * rim.Side + col] / 255.0;
-                double marched = March(shadows, s, rim.West + col * rim.Spacing, rim.South + row * rim.Spacing);
+                double x = rim.West + col * rim.Spacing, y = rim.South + row * rim.Spacing, marched = March(shadows, s, x, y);
+                double seen = Math.Abs(sky.Visible(s, x, y, rim.Heights[row * rim.Side + col]) - marched);
+                skyTotal += seen;
+                if (seen < 0.1) skySame++;
                 double difference = Math.Abs(swept - marched);
                 total += difference;
                 if (difference < 0.1) same++;
@@ -129,7 +136,8 @@ static class Program
         }
         Console.WriteLine($"{points} points: {100.0 * same / points:0.0}% agree within a tenth of the Sun's disk, "
                         + $"{100.0 * opposite / points:0.00}% are opposite, mean difference {total / points:0.0000}.");
-        return same > 0.95 * points ? 0 : 1;
+        Console.WriteLine($"For the rover's panels: {100.0 * skySame / points:0.0}% agree, mean difference {skyTotal / points:0.0000}.");
+        return same > 0.95 * points && skySame > 0.95 * points ? 0 : 1;
     }
 
     static double March(Shadows shadows, SunState s, double x, double y)
@@ -165,13 +173,5 @@ static class Program
             return (h[i] * (1 - u) + h[i + 1] * u) * (1 - v) + (h[i + grid.Side] * (1 - u) + h[i + grid.Side + 1] * u) * v;
         }
         return double.NaN;
-    }
-
-    static string FindRoot()
-    {
-        string folder = AppContext.BaseDirectory;
-        while (!Directory.Exists(Path.Combine(folder, "unity/Assets")))
-            folder = Path.GetDirectoryName(folder) ?? throw new DirectoryNotFoundException("Run this inside the repository.");
-        return folder;
     }
 }

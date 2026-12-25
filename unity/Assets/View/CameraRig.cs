@@ -33,11 +33,19 @@ namespace Shackleton.View
             if (Input.GetKeyDown(KeyCode.P))
                 Session.Replay();
 
+            if (Input.GetKeyDown(KeyCode.M))
+                Session.StartMission();
+            if (Input.GetKeyDown(KeyCode.T))
+                Session.ChangeRate();
+            if (Input.GetKeyDown(KeyCode.C))
+                Session.SaveTelemetry();
+
             Light();
 
             float forward = Axis(KeyCode.W, KeyCode.S), side = Axis(KeyCode.D, KeyCode.A);
             Session.Input = Flying ? default : new RoverInput((int)(forward * 100), (int)(side * 100),
-                Input.GetKey(KeyCode.G) ? Tool.Dig : Input.GetKey(KeyCode.H) ? Tool.Dump : Tool.None);
+                Input.GetKey(KeyCode.G) ? Tool.Dig : Input.GetKey(KeyCode.H) ? Tool.Dump
+                : Input.GetKey(KeyCode.Z) ? Tool.Sleep : Tool.None);
             if (Flying)
             {
                 transform.rotation = Quaternion.Euler(pitch, yaw, 0);
@@ -80,7 +88,7 @@ namespace Shackleton.View
             // Hold to move time: 6 hours per second, or 3 days per second with Shift.
             float hours = Axis(KeyCode.Period, KeyCode.Comma) * (Input.GetKey(KeyCode.LeftShift) ? 72 : 6);
             if (hours != 0)
-                Sunlight.MoveTime(TimeSpan.FromHours(hours * Time.deltaTime));
+                Session.MoveTime(TimeSpan.FromHours(hours * Time.deltaTime));
             float stops = Axis(KeyCode.RightBracket, KeyCode.LeftBracket) * 3 * Time.deltaTime;
             Sunlight.Exposure = Mathf.Clamp(Sunlight.Exposure + stops, -2, 18);
             if (Input.GetKeyDown(KeyCode.F))

@@ -9,8 +9,6 @@ namespace Shackleton.View
     /// <summary>The date, the Sun's position, and which ground it lights.</summary>
     public sealed class Sunlight : MonoBehaviour
     {
-        // Local summer, with the start and much of the rim in sunlight.
-        static readonly DateTime StartTime = new DateTime(2026, 12, 23, 0, 0, 0, DateTimeKind.Utc);
         const float WorkMilliseconds = 5, LoadingMilliseconds = 30;
         const int LinesAtOnce = 16;
         const float SoilSeconds = 0.3f;       // Shortest time between shadow updates for changed soil.
@@ -23,8 +21,9 @@ namespace Shackleton.View
         public TerrainView Terrain;
         public Session Session;
 
-        public DateTime Time { get; private set; } = StartTime;
-        /// <summary>The Sun as currently drawn. It trails Time by the second or so shadows take.</summary>
+        /// <summary>Sun and shadows for the simulation. Null until the terrain has loaded.</summary>
+        public Sky Sky { get; private set; }
+        /// <summary>The Sun as currently drawn. It trails the session's clock by the second or so shadows take.</summary>
         public SunState State { get; private set; }
         public bool Ready { get; private set; }
         /// <summary>Camera exposure in stops. Zero shows a white, fully lit surface as white.</summary>
@@ -77,6 +76,9 @@ namespace Shackleton.View
                     for (int next = i + 1; next < Math.Min(i + 8, shadows.TileCount(g)); next++)
                         Terrain.Request(shadows.Tile(g, next));
                 }
+            Sky = new Sky(table, shadows);
+            while (!Session.Running)
+                yield return null;
             yield return KeepUpToDate();
         }
 
@@ -88,17 +90,17 @@ namespace Shackleton.View
             float soilTime = 0;
             while (true)
             {
-                SunState wanted = table.At(Time);
+                SunState wanted = table.At(Session.State.Time);
                 bool sunMoved = !Ready || (wanted.Sun - State.Sun).Length > SmallestMove;
                 SoilLayer soil = Session.Soil;
-                int soilNow = soil == null ? 0 : soil.Version;
+                int soilNow = soil.Version;
                 bool soilMoved = soilNow != soilShown && UnityEngine.Time.time > soilTime + SoilSeconds;
                 // Each window redraws if it moves, and so do the finer ones inside it.
                 int first = sunMoved ? 0 : soilMoved ? 1 : 2;
                 for (int w = 1; w >= 0; w--)
                 {
                     Terrain.ToMap(Terrain.Camera.transform.position, out double x, out double y);
-                    if (w == 1 && Session.Running)
+                    if (w == 1)
                         (x, y) = (Session.State.X, Session.State.Y);
                     if ((!valid[w] || windows[w].OffCenter(x, y) > 0.2) && windows[w].CanCover(Terrain.Store, x, y))
                     {
@@ -157,19 +159,6 @@ namespace Shackleton.View
             }
         }
 
-        /// <summary>Visible share of the Sun at a map position, from the finest shadow map there.</summary>
-        public double VisibleAt(double x, double y)
-        {
-            for (int i = 4; i > 0; i--)
-            {
-                ShadowGrid g = Grid(i);
-                double size = (g.Side - 1) * g.Spacing;
-                if ((i < 3 || valid[i - 3]) && x >= g.West && y >= g.South && x <= g.West + size && y <= g.South + size)
-                    return g.Sample(x, y);
-            }
-            return shadows.Grids[0].Sample(x, y);
-        }
-
         bool OutOfTime()
         {
             if (clock.Elapsed.TotalMilliseconds < (Ready ? WorkMilliseconds : LoadingMilliseconds))
@@ -210,17 +199,12 @@ namespace Shackleton.View
             Shader.SetGlobalVector("_SoilSurface", new Vector4((float)Hapke.SurgeWidth, tan, 1 / Mathf.Sqrt(1 + Mathf.PI * tan * tan)));
         }
 
-        public void MoveTime(TimeSpan by)
-        {
-            if (table == null)
-                return;
-            DateTime time = Time + by;
-            Time = time < table.First ? table.First : time > table.Last ? table.Last : time;
-        }
+        /// <summary>Keeps a time within the years the sun table covers.</summary>
+        public long Limit(long time) =>
+            Math.Max(SunTable.ToMilliseconds(table.First), Math.Min(SunTable.ToMilliseconds(table.Last), time));
 
         void Update()
         {
-            MoveTime(TimeSpan.FromSeconds(UnityEngine.Time.deltaTime));
             Shader.SetGlobalVector("_Camera", new Vector4(Mathf.Pow(2, Exposure), HelperLight ? 0.05f : 0));
         }
 

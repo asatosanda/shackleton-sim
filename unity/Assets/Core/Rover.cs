@@ -20,7 +20,8 @@ namespace Shackleton.Core
         public const double Bucket = 0.10;
     }
 
-    public enum Tool { None, Dig, Dump }
+    /// <summary>What the rover does besides driving. Asleep, it stops and the clock runs fast.</summary>
+    public enum Tool { None, Dig, Dump, Sleep }
 
     /// <summary>One tick of driver input. Whole percentages keep recordings exact.</summary>
     public readonly struct RoverInput : IEquatable<RoverInput>
@@ -53,6 +54,19 @@ namespace Shackleton.Core
         public long Bucket;                 // Soil carried, in SoilLayer volume steps.
         public long Ground;                 // Fingerprint of every change to the soil.
 
+        public long Time;                   // Milliseconds since 1970, UTC.
+        public double Charge;               // Battery, in watt-hours.
+        public double Solar, Load;          // Power coming in and going out, in watts.
+        public double Sunlit;               // Visible share of the Sun at the panels.
+        public bool Asleep;
+
+        public MissionResult Mission;
+        public long Deadline;               // Like Time.
+        public long Sample;                 // Soil in the bucket that came from the dig site.
+        public long Delivered;
+
+        public bool BatteryEmpty => Charge <= 0;
+
         /// <summary>A fingerprint of every bit of the state (FNV-1a).</summary>
         public ulong Hash()
         {
@@ -60,7 +74,9 @@ namespace Shackleton.Core
             Mix(ref hash, Tick);
             Mix(ref hash, Bucket);
             Mix(ref hash, Ground);
-            foreach (double value in new[] { X, Y, HeadingX, HeadingY, Speed, Drift, RimSpeed, Distance, Height, Pitch, Roll,
+            foreach (long value in new[] { Time, Asleep ? 1 : 0, (long)Mission, Deadline, Sample, Delivered })
+                Mix(ref hash, value);
+            foreach (double value in new[] { Charge, Solar, Load, Sunlit, X, Y, HeadingX, HeadingY, Speed, Drift, RimSpeed, Distance, Height, Pitch, Roll,
                                              Slip, Sinkage, Power, BladeDepth, DigForce })
                 Mix(ref hash, BitConverter.DoubleToInt64Bits(value));
             return hash;
@@ -94,7 +110,12 @@ namespace Shackleton.Core
                                                 35 * Math.PI / 180, 10 * Math.PI / 180, RoverSpec.BladeRake);
         public static readonly long BucketSize = (long)(RoverSpec.Bucket / SoilLayer.VolumeStep);
 
+        const int SunEvery = 50;              // Ticks between checks for shadow while awake.
+        const long AwakeTick = 20, AsleepTick = 30000;   // Milliseconds.
+
         readonly IGround ground;
+        readonly Sky sky;
+        SunState sun;
         readonly double[] loads = new double[4], entries = new double[4];
         RoverState state;
 
@@ -103,21 +124,28 @@ namespace Shackleton.Core
         public SoilLayer Soil { get; }
 
         public Simulation(IGround ground, double x, double y, double headingX, double headingY)
-            : this(ground, new SoilLayer(ground), x, y, headingX, headingY, 0) { }
+            : this(ground, null, new SoilLayer(ground),
+                   new RoverState { X = x, Y = y, HeadingX = headingX, HeadingY = headingY, Charge = Power.Capacity }) { }
 
-        public Simulation(IGround ground, SoilLayer soil, double x, double y, double headingX, double headingY, long bucket)
+        /// <summary>Starts at rest from the place, cargo, date, battery and mission in a state.</summary>
+        /// <param name="sky">Leave out to simulate a rover in the dark whose battery never drains.</param>
+        public Simulation(IGround ground, Sky sky, SoilLayer soil, RoverState from)
         {
             this.ground = ground;
+            this.sky = sky;
             Soil = soil;
-            double length = Math.Sqrt(headingX * headingX + headingY * headingY);
+            double length = Math.Sqrt(from.HeadingX * from.HeadingX + from.HeadingY * from.HeadingY);
             state = new RoverState
             {
-                X = x, Y = y, HeadingX = headingX / length, HeadingY = headingY / length,
-                BladeDepth = RoverSpec.BladeRaised, Bucket = bucket, Ground = soil.Fingerprint
+                X = from.X, Y = from.Y, HeadingX = from.HeadingX / length, HeadingY = from.HeadingY / length,
+                BladeDepth = RoverSpec.BladeRaised, Bucket = from.Bucket, Ground = soil.Fingerprint,
+                Time = from.Time, Charge = from.Charge,
+                Mission = from.Mission, Deadline = from.Deadline, Sample = from.Sample, Delivered = from.Delivered
             };
-            if (ground.StateAround(x, y, Margin) != GroundState.Ready)
+            if (ground.StateAround(state.X, state.Y, Margin) != GroundState.Ready)
                 throw new InvalidOperationException("The ground at the start is not loaded.");
             Stand();
+            LookAtSun();
         }
 
         /// <summary>Whether the next tick has the ground it needs. If not, wait without ticking.</summary>
@@ -126,6 +154,52 @@ namespace Shackleton.Core
         public double Mass => RoverSpec.Mass + state.Bucket * SoilLayer.VolumeStep * SoilDensity;
 
         public void Step(RoverInput input)
+        {
+            if (state.BatteryEmpty)
+                input = default;
+            else if (input.Tool == Tool.Sleep)
+                input = new RoverInput(0, 0, Tool.Sleep);
+            state.Asleep = input.Tool == Tool.Sleep && state.RimSpeed == 0 && state.Speed == 0 && state.Drift == 0
+                           && state.BladeDepth == RoverSpec.BladeRaised;
+            if (!state.Asleep)
+                Move(input);
+            state.Tick++;
+            state.Time += state.Asleep ? AsleepTick : AwakeTick;
+            if (state.Asleep || state.Tick % SunEvery == 0)
+                LookAtSun();
+            UsePower(input.Tool);
+            Mission.Judge(ref state);
+        }
+
+        /// <summary>Changes the date. For exploring, not for recorded sessions.</summary>
+        public void SetTime(long time)
+        {
+            state.Time = time;
+            LookAtSun();
+        }
+
+        void LookAtSun()
+        {
+            if (sky == null)
+                return;
+            sun = sky.At(state.Time);
+            state.Sunlit = sky.Visible(sun, state.X, state.Y, state.Height + Power.PanelHeight);
+        }
+
+        void UsePower(Tool tool)
+        {
+            if (sky == null || state.BatteryEmpty)
+            {
+                state.Solar = state.Load = 0;
+                return;
+            }
+            state.Solar = Power.Solar(sun, state);
+            state.Load = Power.Load(state, tool);
+            double hours = (state.Asleep ? AsleepTick : AwakeTick) / 3600000.0;
+            state.Charge = Math.Max(0, Math.Min(Power.Capacity, state.Charge + (state.Solar - state.Load) * hours));
+        }
+
+        void Move(RoverInput input)
         {
             double change = Acceleration * Dt, target = input.Throttle / 100.0 * TopSpeed;
             state.RimSpeed += Math.Max(-change, Math.Min(change, target - state.RimSpeed));
@@ -140,7 +214,6 @@ namespace Shackleton.Core
             PressTracks();
             Soil.Settle();
             state.Ground = Soil.Fingerprint;
-            state.Tick++;
             Stand();
         }
 
@@ -316,6 +389,8 @@ namespace Shackleton.Core
                 int steps = (int)Math.Min(extra * SoilLayer.PerMeter, BucketSize - state.Bucket);
                 Soil.Move(col, row, -steps);
                 state.Bucket += steps;
+                if (Mission.AtSite(state))
+                    state.Sample += steps;
             });
         }
 
@@ -325,6 +400,13 @@ namespace Shackleton.Core
             const double back = RoverSpec.BladeForward + 0.05, front = back + 0.2, half = RoverSpec.BladeWidth / 2 - 0.05;
             ForEachPoint(back, front, half, (col, row, forward, right) => points++);
             long left = Math.Min(state.Bucket, (long)(DumpRate * Dt / SoilLayer.VolumeStep));
+            if (left == 0)
+                return;
+            // The bucket is mixed, so the sample leaves in proportion.
+            long sample = state.Sample * left / state.Bucket;
+            state.Sample -= sample;
+            if (Mission.AtBase(state))
+                state.Delivered += sample;
             state.Bucket -= left;
             ForEachPoint(back, front, half, (col, row, forward, right) =>
             {

@@ -24,14 +24,27 @@ namespace Shackleton.Core
             count = BitConverter.ToInt32(data, 20);
             values = new float[count * Columns];
             Buffer.BlockCopy(data, Header, values, 0, values.Length * 4);
+            ulong hash = 14695981039346656037UL;
+            foreach (byte b in data)
+                hash = unchecked((hash ^ b) * 1099511628211UL);
+            Digest = hash.ToString("x16");
         }
 
         public DateTime First => Epoch.AddSeconds(start);
         public DateTime Last => Epoch.AddSeconds(start + (count - 1L) * step);
 
-        public SunState At(DateTime utc)
+        /// <summary>Fingerprint of the table, so a recording is only replayed under the same Sun.</summary>
+        public string Digest { get; }
+
+        /// <summary>Milliseconds since 1970, which is how the simulation keeps time.</summary>
+        public static long ToMilliseconds(DateTime utc) => (utc - Epoch).Ticks / TimeSpan.TicksPerMillisecond;
+        public static DateTime ToDate(long milliseconds) => Epoch.AddTicks(milliseconds * TimeSpan.TicksPerMillisecond);
+
+        public SunState At(DateTime utc) => At(ToMilliseconds(utc));
+
+        public SunState At(long milliseconds)
         {
-            double position = ((utc - Epoch).TotalSeconds - start) / step;
+            double position = (milliseconds / 1000.0 - start) / step;
             position = Math.Max(0, Math.Min(count - 1, position));
             // Cubic Lagrange interpolation through the four nearest rows.
             int i = Math.Max(0, Math.Min(count - 4, (int)position - 1));
@@ -55,6 +68,18 @@ namespace Shackleton.Core
         public readonly double Radius;
 
         public SunState(Vec3 sun, Vec3 earth, double radius) { Sun = sun; Earth = earth; Radius = radius; }
+
+        /// <summary>
+        /// Unit direction toward the Sun on the map, and its rise per meter of travel that way. Near
+        /// the pole the direction is the same everywhere, but up tips by distance / Moon radius.
+        /// </summary>
+        public void OnMap(double x, double y, out double towardX, out double towardY, out double slope)
+        {
+            double level = Math.Sqrt(Sun.X * Sun.X + Sun.Y * Sun.Y);
+            towardX = Sun.Y / level;
+            towardY = Sun.X / level;
+            slope = -Sun.Z / level + (x * towardX + y * towardY) / PolarMap.MoonRadius;
+        }
 
         /// <summary>Sun angle above the horizontal plane at a map position, in radians.</summary>
         public double Elevation(double mapX, double mapY)

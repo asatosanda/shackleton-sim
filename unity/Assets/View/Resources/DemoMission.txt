@@ -1,0 +1,3178 @@
+shackleton-recording 3
+ground d252fe3204703897
+sun d712847ac1b93807
+start c0a4ff0000000000 c0b7cc8000000000 3ff0000000000000 0000000000000000 0
+power 1797984000000 4080f00000000000
+mission 1 1798070400000 0 0
+input 110 40 -100 0
+input 20 40 -95 0
+input 10 40 -90 0
+input 10 80 -85 0
+input 20 80 -80 0
+input 10 80 -75 0
+input 20 80 -70 0
+input 10 80 -65 0
+input 10 80 -60 0
+input 20 80 -55 0
+input 20 80 -50 0
+input 10 80 -45 0
+input 30 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 30 80 -15 0
+input 90 80 -10 0
+input 50 80 -5 0
+input 30 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 10 0
+input 270 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 50 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 150 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 160 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -35 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 110 80 -15 0
+input 120 80 -10 0
+input 180 80 -5 0
+input 40 80 0 0
+input 20 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 70 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 150 80 0 0
+input 10 80 -5 0
+input 240 80 0 0
+input 20 80 -5 0
+input 70 80 0 0
+input 20 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 650 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 45 0
+input 30 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 20 80 20 0
+input 120 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 30 80 -10 0
+input 110 80 -5 0
+input 70 80 -10 0
+input 70 80 -5 0
+input 40 80 -10 0
+input 90 80 -5 0
+input 10 80 -10 0
+input 120 80 -5 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 60 80 20 0
+input 130 80 0 0
+input 90 80 -10 0
+input 40 80 -5 0
+input 30 80 -15 0
+input 80 80 -10 0
+input 20 80 -5 0
+input 80 80 -10 0
+input 60 80 -5 0
+input 10 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 60 80 20 0
+input 40 80 15 0
+input 20 80 25 0
+input 50 80 20 0
+input 80 80 15 0
+input 60 80 10 0
+input 20 80 15 0
+input 100 80 10 0
+input 100 80 5 0
+input 50 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 100 80 5 0
+input 60 80 0 0
+input 10 80 -20 0
+input 60 80 -15 0
+input 50 80 -10 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 70 80 -15 0
+input 30 80 -20 0
+input 60 80 -15 0
+input 30 80 -10 0
+input 30 80 -15 0
+input 100 80 -10 0
+input 10 80 -5 0
+input 30 80 -10 0
+input 230 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 90 80 0 0
+input 10 80 -5 0
+input 90 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 1270 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 1000 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 360 80 0 0
+input 10 80 5 0
+input 650 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 40 80 30 0
+input 30 80 25 0
+input 30 80 20 0
+input 30 80 5 0
+input 90 80 0 0
+input 30 80 -10 0
+input 100 80 -5 0
+input 10 80 -15 0
+input 100 80 -10 0
+input 20 80 -5 0
+input 70 80 -10 0
+input 60 80 -5 0
+input 10 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 40 80 15 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 20 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 50 80 10 0
+input 20 80 15 0
+input 90 80 10 0
+input 70 80 5 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 40 80 -15 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 10 80 -15 0
+input 20 80 -25 0
+input 40 80 -20 0
+input 120 80 -15 0
+input 110 80 -10 0
+input 190 80 -5 0
+input 30 80 0 0
+input 20 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 1110 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 80 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 240 80 0 0
+input 10 80 5 0
+input 370 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 30 80 20 0
+input 20 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 30 80 25 0
+input 60 80 20 0
+input 10 80 15 0
+input 40 80 -10 0
+input 70 80 -5 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 50 80 -15 0
+input 10 80 -10 0
+input 50 80 15 0
+input 110 80 10 0
+input 10 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 70 80 10 0
+input 60 80 15 0
+input 110 80 10 0
+input 10 80 5 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 50 80 -15 0
+input 20 80 -35 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -15 0
+input 60 80 15 0
+input 100 80 10 0
+input 40 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 30 80 10 0
+input 30 80 20 0
+input 60 80 15 0
+input 170 80 10 0
+input 270 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 200 80 0 0
+input 10 80 5 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 30 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 40 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 100 80 -15 0
+input 120 80 -10 0
+input 210 80 -5 0
+input 10 80 0 0
+input 10 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 -10 0
+input 110 80 -5 0
+input 100 80 -10 0
+input 30 80 -5 0
+input 60 80 -10 0
+input 70 80 -5 0
+input 20 80 -10 0
+input 210 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 20 80 -5 0
+input 610 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 70 80 0 0
+input 10 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 220 80 0 0
+input 10 80 -5 0
+input 560 80 0 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 10 0
+input 110 80 5 0
+input 50 80 20 0
+input 70 80 15 0
+input 10 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 10 80 10 0
+input 70 80 15 0
+input 160 80 10 0
+input 30 80 5 0
+input 10 80 10 0
+input 180 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 80 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 80 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 90 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 510 80 0 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 10 80 15 0
+input 10 80 30 0
+input 30 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 40 80 10 0
+input 30 80 15 0
+input 80 80 10 0
+input 70 80 5 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 20 80 -15 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 100 80 -15 0
+input 120 80 -10 0
+input 220 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 20 80 -5 0
+input 10 80 0 0
+input 20 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 20 80 -5 0
+input 540 80 0 0
+input 20 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 10 80 20 0
+input 140 80 5 0
+input 10 80 -10 0
+input 130 80 -5 0
+input 60 80 -10 0
+input 70 80 -5 0
+input 40 80 -10 0
+input 90 80 -5 0
+input 10 80 -10 0
+input 190 80 -5 0
+input 50 80 0 0
+input 60 80 -5 0
+input 50 80 0 0
+input 40 80 -5 0
+input 100 80 0 0
+input 30 80 -5 0
+input 100 80 0 0
+input 20 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 100 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 980 80 0 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -15 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 50 80 -15 0
+input 50 80 -10 0
+input 30 80 20 0
+input 70 80 15 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 40 80 20 0
+input 70 80 15 0
+input 10 80 10 0
+input 30 80 15 0
+input 110 80 10 0
+input 240 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 45 0
+input 20 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 30 80 20 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 10 80 15 0
+input 30 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 30 80 -20 0
+input 60 80 -15 0
+input 30 80 -10 0
+input 90 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 70 80 10 0
+input 110 80 5 0
+input 20 80 -25 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 40 80 10 0
+input 130 80 5 0
+input 30 80 20 0
+input 70 80 15 0
+input 80 80 10 0
+input 50 80 15 0
+input 80 80 10 0
+input 60 80 5 0
+input 40 80 10 0
+input 130 80 5 0
+input 10 80 0 0
+input 20 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 10 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 10 80 -15 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 90 80 -15 0
+input 90 80 -10 0
+input 10 80 -5 0
+input 20 80 -10 0
+input 160 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 90 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 380 80 0 0
+input 10 80 -5 0
+input 1400 80 0 0
+input 10 80 -5 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 20 80 10 0
+input 100 80 5 0
+input 10 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 25 0
+input 60 80 20 0
+input 60 80 15 0
+input 10 80 20 0
+input 80 80 15 0
+input 40 80 10 0
+input 10 80 15 0
+input 110 80 10 0
+input 130 80 5 0
+input 20 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 50 80 25 0
+input 120 80 5 0
+input 30 80 -10 0
+input 90 80 -5 0
+input 10 80 -15 0
+input 80 80 -10 0
+input 40 80 -5 0
+input 70 80 -10 0
+input 50 80 -5 0
+input 40 80 -10 0
+input 200 80 -5 0
+input 10 80 0 0
+input 30 80 -5 0
+input 100 80 0 0
+input 20 80 -5 0
+input 100 80 0 0
+input 20 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 370 80 0 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 60 80 20 0
+input 30 80 -10 0
+input 80 80 -5 0
+input 10 80 -25 0
+input 40 80 -20 0
+input 60 80 -15 0
+input 10 80 -10 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 50 80 -15 0
+input 20 80 -10 0
+input 20 80 -20 0
+input 50 80 -15 0
+input 50 80 -10 0
+input 10 80 -15 0
+input 90 80 -10 0
+input 30 80 -5 0
+input 30 80 -10 0
+input 190 80 -5 0
+input 40 80 0 0
+input 20 80 -5 0
+input 120 80 0 0
+input 20 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 510 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 40 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 30 80 10 0
+input 30 80 15 0
+input 80 80 10 0
+input 70 80 5 0
+input 50 80 -25 0
+input 50 80 -20 0
+input 10 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 10 80 -20 0
+input 10 80 -35 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -15 0
+input 10 80 20 0
+input 60 80 15 0
+input 90 80 10 0
+input 70 80 -10 0
+input 50 80 -5 0
+input 10 80 -20 0
+input 60 80 -15 0
+input 60 80 -10 0
+input 60 80 -15 0
+input 70 80 -10 0
+input 10 80 -15 0
+input 100 80 -10 0
+input 20 80 -5 0
+input 30 80 -10 0
+input 100 80 -5 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 10 80 15 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 30 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 40 80 10 0
+input 30 80 15 0
+input 70 80 10 0
+input 90 80 5 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 60 80 -20 0
+input 10 80 -25 0
+input 60 80 -20 0
+input 120 80 -15 0
+input 130 80 -10 0
+input 210 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 930 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 160 80 0 0
+input 10 80 5 0
+input 380 80 0 0
+input 10 80 5 0
+input 90 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 70 80 -5 0
+input 60 80 0 0
+input 20 80 10 0
+input 110 80 5 0
+input 110 80 10 0
+input 10 80 5 0
+input 60 80 10 0
+input 70 80 5 0
+input 10 80 10 0
+input 250 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 380 80 0 0
+input 20 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 30 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 20 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 40 80 10 0
+input 30 80 15 0
+input 90 80 10 0
+input 220 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 840 80 0 0
+input 10 80 5 0
+input 240 80 0 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 20 80 -25 0
+input 40 80 -20 0
+input 110 80 -15 0
+input 80 80 -10 0
+input 10 80 -5 0
+input 10 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 10 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 30 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 20 80 15 0
+input 90 80 10 0
+input 220 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 590 80 0 0
+input 10 80 5 0
+input 170 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 20 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 110 80 -15 0
+input 130 80 -10 0
+input 220 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 360 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 1270 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 160 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 160 80 0 0
+input 30 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 30 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 20 80 -15 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 60 80 -15 0
+input 40 80 -10 0
+input 30 80 -15 0
+input 80 80 -10 0
+input 250 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 150 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 510 80 0 0
+input 10 80 -5 0
+input 180 80 0 0
+input 30 80 30 0
+input 30 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 30 80 20 0
+input 20 80 -15 0
+input 70 80 -10 0
+input 70 80 -5 0
+input 110 80 10 0
+input 10 80 5 0
+input 10 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 10 80 -25 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 60 80 -10 0
+input 20 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 30 80 -10 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 80 80 -10 0
+input 10 80 -5 0
+input 90 80 -10 0
+input 230 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 30 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 20 80 -5 0
+input 10 80 0 0
+input 20 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 1090 80 0 0
+input 10 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 30 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 25 0
+input 50 80 20 0
+input 120 80 15 0
+input 120 80 10 0
+input 220 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 20 80 -35 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 10 80 -15 0
+input 20 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 30 80 -10 0
+input 50 80 -15 0
+input 80 80 -10 0
+input 50 80 -5 0
+input 10 80 -10 0
+input 180 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 90 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 270 80 0 0
+input 20 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 10 80 70 0
+input 10 80 65 0
+input 20 80 60 0
+input 10 80 55 0
+input 20 80 50 0
+input 20 80 45 0
+input 30 80 40 0
+input 20 80 35 0
+input 10 80 60 0
+input 10 80 55 0
+input 20 80 50 0
+input 20 80 45 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 10 80 35 0
+input 20 80 30 0
+input 30 80 25 0
+input 40 80 20 0
+input 40 80 15 0
+input 30 80 10 0
+input 20 80 -20 0
+input 70 80 -15 0
+input 20 80 -10 0
+input 20 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -15 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 50 80 -15 0
+input 30 80 -20 0
+input 40 80 -15 0
+input 50 80 -10 0
+input 20 80 -15 0
+input 80 80 -10 0
+input 20 80 -5 0
+input 20 80 -10 0
+input 210 80 -5 0
+input 20 80 0 0
+input 20 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 180 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 30 80 20 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 10 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 40 80 10 0
+input 20 80 15 0
+input 100 80 10 0
+input 240 80 5 0
+input 150 80 0 0
+input 10 80 5 0
+input 740 80 0 0
+input 10 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 20 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 25 0
+input 50 80 20 0
+input 90 80 15 0
+input 120 80 10 0
+input 170 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 550 80 0 0
+input 20 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 50 80 -25 0
+input 30 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 10 80 -15 0
+input 10 80 10 0
+input 40 80 5 0
+input 270 30 0 1
+input 1320 40 -100 0
+input 10 40 -95 0
+input 10 40 -90 0
+input 10 80 -90 0
+input 20 80 -85 0
+input 10 80 -80 0
+input 20 80 -75 0
+input 10 80 -70 0
+input 10 80 -65 0
+input 20 80 -60 0
+input 10 80 -55 0
+input 20 80 -50 0
+input 20 80 -45 0
+input 20 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 10 80 -25 0
+input 30 80 25 0
+input 30 80 20 0
+input 10 80 60 0
+input 10 80 55 0
+input 30 80 50 0
+input 20 80 45 0
+input 30 80 40 0
+input 20 80 60 0
+input 10 80 55 0
+input 30 80 50 0
+input 20 80 45 0
+input 30 80 40 0
+input 20 80 35 0
+input 30 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 40 80 30 0
+input 20 80 25 0
+input 20 80 30 0
+input 40 80 25 0
+input 60 80 20 0
+input 20 80 15 0
+input 10 80 20 0
+input 70 80 15 0
+input 100 80 10 0
+input 200 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 290 80 0 0
+input 30 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -30 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 80 80 -15 0
+input 30 80 -10 0
+input 40 80 -15 0
+input 110 80 -10 0
+input 240 80 -5 0
+input 150 80 0 0
+input 10 80 -5 0
+input 170 80 0 0
+input 10 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 180 80 0 0
+input 10 80 -5 0
+input 160 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 150 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 20 80 -25 0
+input 40 80 -20 0
+input 120 80 -15 0
+input 220 80 -10 0
+input 10 80 -5 0
+input 10 80 -10 0
+input 160 80 -5 0
+input 450 80 0 0
+input 20 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 20 80 20 0
+input 10 80 45 0
+input 30 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 40 80 25 0
+input 40 80 20 0
+input 40 80 15 0
+input 70 80 10 0
+input 20 80 5 0
+input 70 80 -20 0
+input 70 80 -15 0
+input 40 80 -30 0
+input 50 80 -25 0
+input 50 80 -20 0
+input 10 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 40 80 -15 0
+input 20 80 -60 0
+input 10 80 -55 0
+input 20 80 -50 0
+input 20 80 -45 0
+input 30 80 -40 0
+input 30 80 -35 0
+input 20 80 -30 0
+input 10 80 -55 0
+input 20 80 -50 0
+input 20 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 10 80 -20 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 140 80 -15 0
+input 120 80 -10 0
+input 220 80 -5 0
+input 210 80 0 0
+input 10 80 -5 0
+input 610 80 0 0
+input 10 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 30 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 10 0
+input 50 80 15 0
+input 70 80 10 0
+input 20 80 5 0
+input 30 80 10 0
+input 160 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 -40 0
+input 40 80 -35 0
+input 30 80 -30 0
+input 50 80 -25 0
+input 50 80 -20 0
+input 10 80 -40 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 70 80 -20 0
+input 10 80 -15 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 70 80 -15 0
+input 170 80 -10 0
+input 260 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 160 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 200 80 0 0
+input 10 80 -5 0
+input 720 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 220 80 0 0
+input 10 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 20 80 20 0
+input 30 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 100 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 20 80 20 0
+input 60 80 15 0
+input 50 80 10 0
+input 10 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 10 0
+input 30 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 30 80 -25 0
+input 60 80 -20 0
+input 70 80 -15 0
+input 20 80 -10 0
+input 30 80 -30 0
+input 50 80 -25 0
+input 50 80 -20 0
+input 70 80 -15 0
+input 50 80 -20 0
+input 60 80 -15 0
+input 180 80 -10 0
+input 230 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 260 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 370 80 0 0
+input 10 80 -5 0
+input 380 80 0 0
+input 10 80 -5 0
+input 220 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 30 80 25 0
+input 50 80 20 0
+input 110 80 15 0
+input 140 80 10 0
+input 40 80 5 0
+input 10 80 10 0
+input 10 80 5 0
+input 10 80 10 0
+input 210 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 1530 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 5 0
+input 700 80 0 0
+input 10 80 5 0
+input 30 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 60 80 20 0
+input 10 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 60 80 10 0
+input 10 80 15 0
+input 100 80 10 0
+input 280 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 170 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 400 80 0 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 30 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 110 80 -15 0
+input 80 80 -10 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 40 80 15 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 40 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 50 80 10 0
+input 40 80 15 0
+input 90 80 10 0
+input 60 80 5 0
+input 20 80 10 0
+input 220 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 150 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 770 80 0 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 110 80 -15 0
+input 130 80 -10 0
+input 210 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 70 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 100 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 550 80 0 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 50 80 -25 0
+input 20 80 -20 0
+input 60 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 40 80 10 0
+input 90 80 5 0
+input 10 80 15 0
+input 80 80 10 0
+input 50 80 5 0
+input 70 80 10 0
+input 60 80 5 0
+input 30 80 10 0
+input 230 80 5 0
+input 10 80 0 0
+input 30 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 230 80 0 0
+input 10 80 5 0
+input 270 80 0 0
+input 10 80 5 0
+input 230 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 250 80 0 0
+input 10 80 5 0
+input 220 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 45 0
+input 20 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 30 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 50 80 25 0
+input 50 80 20 0
+input 30 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 60 80 10 0
+input 10 80 15 0
+input 100 80 10 0
+input 80 80 5 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 30 80 -15 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 120 80 -15 0
+input 80 80 -10 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 40 80 15 0
+input 130 80 0 0
+input 10 80 -15 0
+input 100 80 -10 0
+input 20 80 -5 0
+input 20 80 -15 0
+input 90 80 -10 0
+input 20 80 -5 0
+input 20 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 170 80 10 0
+input 110 80 5 0
+input 40 80 -25 0
+input 60 80 -20 0
+input 10 80 -15 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 60 80 -15 0
+input 20 80 -10 0
+input 30 80 -15 0
+input 90 80 -10 0
+input 10 80 -5 0
+input 30 80 -10 0
+input 250 80 -5 0
+input 60 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 70 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 540 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 10 80 45 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 15 0
+input 20 80 -10 0
+input 100 80 -5 0
+input 50 80 -20 0
+input 80 80 -15 0
+input 60 80 -20 0
+input 150 80 -15 0
+input 200 80 -10 0
+input 290 80 -5 0
+input 720 80 0 0
+input 30 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 40 80 5 0
+input 100 80 0 0
+input 20 80 -10 0
+input 120 80 -5 0
+input 110 80 -10 0
+input 40 80 -5 0
+input 70 80 -10 0
+input 80 80 -5 0
+input 10 80 -10 0
+input 280 80 -5 0
+input 20 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 30 80 -40 0
+input 20 80 -35 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 20 80 10 0
+input 100 80 5 0
+input 10 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 10 80 10 0
+input 10 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 10 0
+input 20 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 20 80 15 0
+input 100 80 10 0
+input 20 80 5 0
+input 30 80 10 0
+input 250 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 1960 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 10 80 45 0
+input 20 80 40 0
+input 20 80 35 0
+input 40 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 10 80 30 0
+input 30 80 25 0
+input 60 80 20 0
+input 70 80 15 0
+input 30 80 10 0
+input 50 80 15 0
+input 100 80 10 0
+input 70 80 5 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 40 80 -15 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 120 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 10 80 20 0
+input 50 80 15 0
+input 100 80 10 0
+input 30 80 5 0
+input 40 80 -20 0
+input 60 80 -15 0
+input 10 80 -10 0
+input 10 80 10 0
+input 180 80 5 0
+input 20 80 15 0
+input 100 80 10 0
+input 70 80 5 0
+input 80 80 10 0
+input 120 80 5 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 30 80 -15 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 40 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -15 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 120 80 -15 0
+input 170 80 -10 0
+input 240 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 20 80 -5 0
+input 10 80 0 0
+input 30 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 50 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 60 80 -20 0
+input 20 80 -15 0
+input 30 80 -25 0
+input 50 80 -20 0
+input 70 80 -15 0
+input 50 80 -10 0
+input 30 80 20 0
+input 50 80 15 0
+input 40 80 10 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 30 80 15 0
+input 10 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 10 80 10 0
+input 40 80 15 0
+input 140 80 10 0
+input 230 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 790 80 0 0
+input 10 80 5 0
+input 150 80 0 0
+input 10 80 5 0
+input 690 80 0 0
+input 10 80 45 0
+input 30 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 10 80 5 0
+input 120 80 0 0
+input 70 80 -10 0
+input 60 80 -5 0
+input 10 80 -15 0
+input 170 80 -10 0
+input 260 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 160 80 0 0
+input 10 80 -5 0
+input 520 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 90 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 10 80 45 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 50 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 60 80 10 0
+input 20 80 15 0
+input 100 80 10 0
+input 80 80 5 0
+input 30 80 -25 0
+input 60 80 -20 0
+input 20 80 -15 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 30 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 20 80 -25 0
+input 50 80 -20 0
+input 60 80 -15 0
+input 10 80 -10 0
+input 50 80 -15 0
+input 120 80 -10 0
+input 170 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 30 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 50 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 80 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 20 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 430 80 0 0
+input 10 80 -45 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -20 0
+input 30 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 60 80 -20 0
+input 10 80 -15 0
+input 40 80 10 0
+input 70 80 5 0
+input 10 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 10 80 10 0
+input 10 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 20 80 10 0
+input 10 80 20 0
+input 50 80 15 0
+input 70 80 10 0
+input 10 80 15 0
+input 80 80 10 0
+input 50 80 5 0
+input 20 80 10 0
+input 190 80 5 0
+input 60 80 0 0
+input 30 80 5 0
+input 80 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 5 0
+input 250 80 0 0
+input 10 80 5 0
+input 1030 80 0 0
+input 10 80 -5 0
+input 30 80 0 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 60 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 20 80 -10 0
+input 110 80 -5 0
+input 80 80 -10 0
+input 50 80 -5 0
+input 60 80 -10 0
+input 70 80 -5 0
+input 10 80 -10 0
+input 240 80 -5 0
+input 20 80 0 0
+input 20 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 40 80 25 0
+input 40 80 20 0
+input 70 80 15 0
+input 40 80 10 0
+input 30 80 15 0
+input 100 80 10 0
+input 260 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 190 80 0 0
+input 10 80 5 0
+input 220 80 0 0
+input 10 80 5 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 40 80 -20 0
+input 20 80 -40 0
+input 30 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 40 80 15 0
+input 100 80 10 0
+input 30 80 5 0
+input 40 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 50 80 10 0
+input 30 80 20 0
+input 60 80 15 0
+input 100 80 10 0
+input 60 80 -20 0
+input 60 80 -15 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 50 80 10 0
+input 130 80 5 0
+input 30 80 20 0
+input 60 80 15 0
+input 90 80 10 0
+input 10 80 5 0
+input 20 80 -20 0
+input 80 80 -15 0
+input 20 80 -10 0
+input 10 80 -30 0
+input 40 80 -25 0
+input 60 80 -20 0
+input 30 80 -15 0
+input 30 80 -25 0
+input 60 80 -20 0
+input 50 80 -15 0
+input 20 80 -20 0
+input 70 80 -15 0
+input 170 80 -10 0
+input 300 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 130 80 0 0
+input 10 80 -5 0
+input 10 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 280 80 0 0
+input 10 80 -5 0
+input 700 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 80 80 0 0
+input 10 80 5 0
+input 110 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 20 80 5 0
+input 40 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 20 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 280 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 20 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 40 80 25 0
+input 40 80 20 0
+input 60 80 15 0
+input 50 80 10 0
+input 30 80 15 0
+input 80 80 10 0
+input 70 80 5 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 30 80 -15 0
+input 30 80 -35 0
+input 40 80 -30 0
+input 50 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 20 80 -25 0
+input 40 80 -20 0
+input 70 80 -15 0
+input 10 80 -10 0
+input 30 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 20 80 10 0
+input 90 80 -5 0
+input 40 80 0 0
+input 20 80 -15 0
+input 90 80 -10 0
+input 20 80 -5 0
+input 20 80 -15 0
+input 100 80 -10 0
+input 10 80 -5 0
+input 70 80 -10 0
+input 70 80 -5 0
+input 10 80 -10 0
+input 310 80 -5 0
+input 440 80 0 0
+input 10 80 -5 0
+input 150 80 0 0
+input 10 80 -5 0
+input 640 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 960 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 20 80 0 0
+input 10 80 5 0
+input 150 80 0 0
+input 10 80 5 0
+input 130 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 120 80 0 0
+input 10 80 5 0
+input 830 80 0 0
+input 10 80 -5 0
+input 140 80 0 0
+input 10 80 -5 0
+input 80 80 0 0
+input 10 80 -5 0
+input 100 80 0 0
+input 10 80 -5 0
+input 100 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 40 80 0 0
+input 10 80 -5 0
+input 120 80 0 0
+input 10 80 -5 0
+input 260 80 0 0
+input 20 80 40 0
+input 20 80 35 0
+input 30 80 30 0
+input 40 80 25 0
+input 40 80 20 0
+input 50 80 5 0
+input 10 80 0 0
+input 10 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 20 80 -10 0
+input 110 80 -5 0
+input 10 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 80 80 15 0
+input 30 80 30 0
+input 40 80 25 0
+input 50 80 20 0
+input 70 80 15 0
+input 40 80 20 0
+input 70 80 15 0
+input 160 80 10 0
+input 120 80 5 0
+input 10 80 -30 0
+input 30 80 -25 0
+input 40 80 -20 0
+input 20 80 -15 0
+input 10 80 -40 0
+input 20 80 -35 0
+input 30 80 -30 0
+input 30 80 -25 0
+input 20 80 -20 0
+input 10 80 -35 0
+input 30 80 -30 0
+input 40 80 -25 0
+input 50 80 -20 0
+input 10 80 -25 0
+input 50 80 -20 0
+input 60 80 -15 0
+input 20 80 25 0
+input 50 80 20 0
+input 60 80 15 0
+input 30 80 10 0
+input 120 80 -5 0
+input 20 80 -15 0
+input 110 80 -10 0
+input 20 80 -15 0
+input 100 80 -10 0
+input 10 80 -5 0
+input 60 80 -10 0
+input 70 80 -5 0
+input 10 80 -10 0
+input 130 80 -5 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 20 80 15 0
+input 120 80 0 0
+input 120 80 -10 0
+input 10 80 -5 0
+input 10 80 -15 0
+input 170 80 -10 0
+input 260 80 -5 0
+input 30 80 0 0
+input 10 80 -5 0
+input 110 80 0 0
+input 10 80 -5 0
+input 280 80 0 0
+input 10 80 -5 0
+input 1620 80 0 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 20 80 40 0
+input 30 80 35 0
+input 30 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 10 80 15 0
+input 10 80 30 0
+input 30 80 25 0
+input 50 80 20 0
+input 50 80 15 0
+input 50 80 10 0
+input 30 80 15 0
+input 90 80 10 0
+input 230 80 5 0
+input 30 80 0 0
+input 30 80 5 0
+input 50 80 0 0
+input 10 80 5 0
+input 100 80 0 0
+input 10 80 5 0
+input 30 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 140 80 0 0
+input 10 80 5 0
+input 70 80 0 0
+input 10 80 5 0
+input 60 80 0 0
+input 10 80 5 0
+input 170 80 0 0
+input 10 80 5 0
+input 190 80 0 0
+input 10 80 5 0
+input 200 80 0 0
+input 10 80 5 0
+input 280 80 0 0
+input 51 0 0 2
+check 0 1dbcecd48d880d66
+check 250 a92983c7837d690b
+check 500 3be3b9fef45d886f
+check 750 cc91093ed12690c1
+check 1000 5a2ba78011b07039
+check 1250 e422876bac227454
+check 1500 91820e3e73a2d253
+check 1750 027767492a2fdd3d
+check 2000 96ca53cc8b3f566a
+check 2250 37e14ca63f7a32e9
+check 2500 c511fd36a8c1a1ba
+check 2750 ef5646f5f1216f8e
+check 3000 7bb0d06d05460f39
+check 3250 5d24a09bac268cb2
+check 3500 2d2f2b737b06a96c
+check 3750 41c152e126370619
+check 4000 b016dbdf3296b877
+check 4250 2239d01a1b849d9b
+check 4500 3e1ad33a602928c6
+check 4750 50e07bab439847f8
+check 5000 aa56a01ed294789e
+check 5250 87e16412a5729c68
+check 5500 d4769b2c0634dcb9
+check 5750 46e6b6226a07957f
+check 6000 ef95744ead36a7ee
+check 6250 d722e2a6d5d1a5b7
+check 6500 cc587d08c45791e8
+check 6750 4cd3f45864976f1d
+check 7000 0bd724a58d4cd154
+check 7250 72a45e522b9d8bef
+check 7500 685850984678a507
+check 7750 97f72ae68a58c736
+check 8000 c7f1f0de61bb0d08
+check 8250 c386195ff2187c63
+check 8500 ee13119f339c1e7c
+check 8750 abd2214e106994ff
+check 9000 484e196a49669a75
+check 9250 b01587b479d84df2
+check 9500 2cec957cab8b039a
+check 9750 d7166c0a8a31d044
+check 10000 597be5774777cfdb
+check 10250 c95640ea962a23ad
+check 10500 58458d1d5394301d
+check 10750 a7d05029a530a63f
+check 11000 64c04a495a227e15
+check 11250 3afacedc07700b28
+check 11500 a37decdd8da6a2f2
+check 11750 e50ac6ea9b30d7a6
+check 12000 9882c14444212bf5
+check 12250 bf557f0349612a45
+check 12500 c44a364559a087f4
+check 12750 f0a51a612e305145
+check 13000 7ee0160c8b1659ec
+check 13250 6fc24e15ca62d0de
+check 13500 37cf5c50c1d727c0
+check 13750 59cf19472fa04a4e
+check 14000 119f57cf4f5f82bf
+check 14250 5a8dc58f31c5aad1
+check 14500 097c724190865a9c
+check 14750 e3c5aa0418d8af3a
+check 15000 b55b441f387c5135
+check 15250 46201a873343cd51
+check 15500 a01019b52eba410e
+check 15750 ae36539a6d00a9fd
+check 16000 3656a1969965cbef
+check 16250 4d498e36848c2ff7
+check 16500 6fc3795373db3a8b
+check 16750 2d644730b4617338
+check 17000 7a11d122efe9f9af
+check 17250 55aea287bbb5b8c9
+check 17500 11d50e9648b0b384
+check 17750 ef8624d966916899
+check 18000 83c73c644435bd08
+check 18250 84c3548cebef2a72
+check 18500 cca530e96f914bc9
+check 18750 85711d9be7d18cf2
+check 19000 c1f1b7fa098a17ef
+check 19250 7c90066adb263d3b
+check 19500 cc381228536af98a
+check 19750 92ed6ff07ac08455
+check 20000 95ff817f69d3583b
+check 20250 648609919f3be7cc
+check 20500 c14187615d929959
+check 20750 47b8074400fc3be3
+check 21000 da59a6b0a126eca4
+check 21250 734562c119f5e4ed
+check 21500 f07fdfe24c1982ff
+check 21750 7dad194bc7a8f183
+check 22000 af52e945ce67d269
+check 22250 d2654d9d10db6ca5
+check 22500 a858970426ffb0a4
+check 22750 e741bdb3b7336cc9
+check 23000 46d6809ad398f446
+check 23250 5e8c7fa7524dbb96
+check 23500 e59a954c972f9c81
+check 23750 289c12b9157d5192
+check 24000 e8d358f7b7ad3f56
+check 24250 ad5a5c0d133a9ccb
+check 24500 a81fcd58121d8120
+check 24750 56fb7963c5574efb
+check 25000 985355845603af19
+check 25250 a2b42dd6e293aaca
+check 25500 186f90e4f45a52a2
+check 25750 7f5917ce2a12e546
+check 26000 65fd928ccb94e5ec
+check 26250 e01b79f7c72c1aed
+check 26500 262c84fab0dc5d9e
+check 26750 698e26d2d98d5f67
+check 27000 45c66ae2a58177ad
+check 27250 39cf0c4bd4d0e8d0
+check 27500 94b5aae750dd28ef
+check 27750 516cbc1102e9e0a2
+check 28000 134c579e51c6407b
+check 28250 c6f08c3c6bf82f3c
+check 28500 72fe2ee497289b62
+check 28750 8173a0cfe971678f
+check 29000 861bd112f9c1085b
+check 29250 04580efc94dde204
+check 29500 0b87ea6d950a3ec2
+check 29750 7cdae91d0b3b16d1
+check 30000 2776507c5ff3ad4b
+check 30250 848407a4e84c0034
+check 30500 d4b411eef056ba54
+check 30750 eeabc94b7c9a5289
+check 31000 88b4cdb5ae0d2b54
+check 31250 a707b669231f1e17
+check 31500 467f7ca5a1ff9a35
+check 31750 cea555a7f05416d7
+check 32000 187324967d5951fa
+check 32250 506afec6750b40b1
+check 32500 c488f13ef53f1caa
+check 32750 788fa37552c480e0
+check 33000 8248d73ad414c8a2
+check 33250 8cc0b1ab45add712
+check 33500 eb1dcfebb73e5733
+check 33750 0a3f6ab1ad18cca2
+check 34000 75eb28a116a2f38f
+check 34250 98b13d4f7fe95441
+check 34500 a153a0b3046c8414
+check 34750 fe30568a2dd52925
+check 35000 0fe212816e590f8f
+check 35250 c4f3a5716aff608d
+check 35500 86fef3a98d2a08ff
+check 35750 140b7715285a9a01
+check 36000 621c68079ba59196
+check 36250 f67d471f11f1c291
+check 36500 595aaeb25e2ffe4c
+check 36750 d9dc001802d2bdd4
+check 37000 9f718dda98a0c028
+check 37250 d06f119cc2a1485c
+check 37500 a4833a91538ebf26
+check 37750 743cc96770cd33bd
+check 38000 3ed9d52b58d0b67b
+check 38250 a48809f8b33b5186
+check 38500 d2d44a99610695a4
+check 38750 78ee10bb66a45635
+check 39000 a00dc2ecc11eeb07
+check 39250 3ebb0fd4a7715f4e
+check 39500 e2a68d83ed169b88
+check 39750 550d0383a3beb38a
+check 40000 c6c84a8902fe3228
+check 40250 19cf3b6b629588c6
+check 40500 35ab28ff210bc5b2
+check 40750 e9773190efb538fd
+check 41000 180cd2ed3373ac19
+check 41250 055dca93cc67dabc
+check 41500 e7bf52ef303271dc
+check 41750 0b73531a10cb2a3c
+check 42000 eab8bbcabdbc1013
+check 42250 101c02f3f197cd98
+check 42500 b7e51c086e07192f
+check 42750 116f445a8cf9e5fe
+check 43000 ecc2ea1f1234324f
+check 43250 4a314d251e32662c
+check 43500 ecca012ea48be2ac
+check 43750 829bd849623d0b50
+check 44000 51d3023fb5e24331
+check 44250 e52f1489f0977432
+check 44500 4f93ae211fb333b4
+check 44750 d81155ec5ebedcf8
+check 45000 f70fc558d742cc17
+check 45250 bfa5dd41612f6ac1
+check 45500 504748e6c54af65e
+check 45750 8ce9e8a2a9cf6d20
+check 46000 9050ae2ab9b1b9f2
+check 46250 3a23875b534849f1
+check 46500 756bb4fe1381fb4d
+check 46750 43b3683bf2e18d88
+check 47000 a9923e3e9396cb39
+check 47250 88320dc11c405fce
+check 47500 3db5558923d7d668
+check 47750 2c58b295e3127d1f
+check 48000 ec7dc2b86a93d2f4
+check 48250 2f55aca299b23a17
+check 48500 5ced084aec3b0f67
+check 48750 c8964ae9e10bec58
+check 49000 3c00678a7ac55184
+check 49250 97634ff73e6d63c3
+check 49500 819c4c4e1499ea33
+check 49750 5bbe4ad1ba7d080c
+check 50000 6c82bff4a216bead
+check 50250 8547b1def7adb2fb
+check 50500 7b82654bd8773114
+check 50750 610cd21ef53f1e96
+check 51000 46d235837b1fbcba
+check 51250 def68ab99dc94576
+check 51500 927a013568f40d76
+check 51750 363db5db4dea7171
+check 52000 98d3f2dd75ae355f
+check 52250 969bf85ab9ef2775
+check 52500 5d3917039073cb0f
+check 52750 3503f963b08c52af
+check 53000 5b0ebaeeadd004f6
+check 53250 028af4e85ba6200d
+check 53500 236c1f98d17eeb5d
+check 53750 a223c4a9e929d56d
+check 54000 1304dcaa06e6b199
+check 54250 4d46c00b69c21fa7
+check 54500 9ab416bd9a7ee921
+check 54750 d621a2c92fd8bc82
+check 55000 d7195f0771608363
+check 55250 e0ea757e5e710ef9
+check 55500 16c8c67be2c78381
+check 55750 0994edf9660f7e9e
+check 56000 d3a035e7a58e6739
+check 56250 1750c8166480e5e8
+check 56500 9387b9947bdc4189
+check 56750 36a6fe7c041586fb
+check 57000 2a694080b64dd2bd
+check 57250 213a952679e78c01
+check 57500 bd5d5a7b06f76df1
+check 57750 b80b4b1a3df408e0
+check 58000 96ed567499d10c99
+check 58250 2a6e6782027e124d
+check 58500 80773e880b0bb312
+check 58750 da6ee7a96531b5a0
+check 59000 dfc3077d90a603ef
+check 59250 2b805c73e13231f2
+check 59500 9ac6a945ed59e1a7
+check 59750 3066493ca124b455
+check 60000 552f11165dcedfaf
+check 60250 e1cf226a3509e216
+check 60500 52bdebe46e9ebbab
+check 60750 cc3507afb06695f8
+check 61000 82885a2d91994e85
+check 61250 7094920b0d7f7e2f
+check 61500 e35dd324998c4e32
+check 61750 b8b638893639de43
+check 62000 0e03d228a1238018
+check 62250 8db312a7be84ec85
+check 62500 a508fa1e089fe450
+check 62750 f8361b6adae373b8
+check 63000 a6dbfc355b9eeef0
+check 63250 4cc80ae3ca57258c
+check 63500 add0c491fc2f31ac
+check 63750 0d3c3b03c9064c96
+check 64000 5535783f2431d68d
+check 64250 0026b4959a169084
+check 64500 db71f1b76bdfd189
+check 64750 c96474c3095447fe
+check 65000 0158e056975351a0
+check 65250 c0456d7c2b34a1aa
+check 65500 9c24d09bc41fc21b
+check 65750 89445cdd25a337cb
+check 66000 0914805118297a44
+check 66250 b80cbd852353a94a
+check 66500 73df41a3dc1f5e9d
+check 66750 a6d1b86b9537aaed
+check 67000 d15e18b3b5c29680
+check 67250 4c8cfe492e14fc8b
+check 67500 8e8c1334f8635c5c
+check 67750 dc12c1aca26dfa5f
+check 68000 fb00786b3853ec73
+check 68250 c7b43ebd53236837
+check 68500 9515ce2099177a97
+check 68750 acb6163612e976ca
+check 69000 98787a0ef9361957
+check 69250 d8457365c72fcb9b
+check 69500 7340f535146ed2b0
+check 69750 ba7567f7d6eca5a4
+check 70000 1118ebde1b7c673c
+check 70250 5af485bf6e9392ca
+check 70500 2df63fbe62d14d1e
+check 70750 c1dfa40295ddd7a2
+check 71000 10756cb9ab812a45
+check 71250 8d6cc15d7a35bb56
+check 71500 93cc272ea721b139
+check 71750 fd797b8410e154a9
+check 72000 4bc121532a1f3071
+check 72250 064dc58009116d0e
+check 72500 a7f0f2d670ade64b
+check 72750 c871571e0f9eef2f
+check 73000 3da0f763ad6ec8f9
+check 73250 b450b5298af380ad
+check 73500 9d6e3bccd3299c07
+check 73750 7248e86af6087081
+check 74000 e2be1a06163c5d3f
+check 74250 5b07eb6a41be5642
+check 74500 f10b1620624c5b8d
+check 74750 55b1b41a85724793
+check 75000 dd51a5f76c1e039b
+check 75250 b9bc17230f0829de
+check 75500 f9d2d6f073d62192
+check 75750 d9918cd6c7359054
+check 76000 bed8bd5b9f1fa51f
+check 76250 66e1bc8649c6986c
+check 76500 5a2d4758e7464364
+check 76750 e94769f7758b6fad
+check 77000 cdadb678013ce089
+check 77250 e11efd72bebc7ecb
+check 77500 0bf34c2c6cbfe0ee
+check 77750 73cc21fe8e1161c6
+check 78000 a756ab1479f5409c
+check 78250 216a3eb6da119b3f
+check 78500 fdea532ff6c2c660
+check 78750 5b66b527dd8b07e4
+check 79000 2f72e1229acf4b21
+check 79250 e747fae994af7f53
+check 79500 623c5f473334e700
+check 79750 d31f7c6ad1518e8d
+check 80000 740acb1a6cd919a2
+check 80250 bc2bd920c1743232
+check 80500 2d694a3a636a48b8
+check 80750 48cd88daec9ab70b
+check 81000 933c875933cbcb3a
+check 81250 d195fd20a148ab08
+check 81500 b795e37fbcd377d7
+check 81750 ccedce543207379a
+check 82000 14aa2ce8dca7f96f
+check 82250 a570852f134feefe
+check 82500 209adcd987a1e795
+check 82750 295c15feedca50bb
+check 83000 bc6ad227f5e8a0e0
+check 83250 af8bf4d3888386a7
+check 83500 2ec99326d5ab0827
+check 83750 7f55635319949b57
+check 84000 d7a1ef59e9ec4b11
+check 84250 5842a688f1167f9d
+check 84500 1cd79c9ee8755efb
+check 84750 3af4356b126183b0
+check 85000 016d560dac3df937
+check 85250 d6985e2e51ec484f
+check 85500 9f86d374965e8d22
+check 85750 a714f0aaba8020f8
+check 86000 a191e21423603336
+check 86250 bc4ef4e6fa56ecd6
+check 86500 52966513e44aa7b6
+check 86750 f9d711dacc4814bd
+check 87000 025537b38f60427f
+check 87250 3415f78460e5dbd5
+check 87500 ce2ca06a4a51b08a
+check 87750 d706236b27c94632
+check 88000 62e5d794802a2b8f
+check 88250 bed39746611e5cfc
+check 88500 b380700d2fa6e18f
+check 88750 f31423e8f87739b6
+check 89000 db16cbb1d3f5603d
+check 89250 56dca914677603b4
+check 89500 bd19bc935fd9764f
+check 89750 2c87fa161cb48f8f
+check 90000 ba660ea87730afc8
+check 90250 c1317c1eaaecff7b
+check 90500 865fa76e6163e7eb
+check 90750 a4da24f6582d054e
+check 91000 0d2ca7111bed78b6
+check 91250 c6f71e7b94db7cf3
+check 91500 c6ca844609efd95c
+check 91750 1f5108c618b596f3
+check 92000 5451cfadb3082932
+check 92250 3b30ec68a6a64f27
+check 92500 ee48816abd4872d4
+check 92750 395d80f50a017813
+check 93000 b7621fbf604ed25f
+check 93250 1fa718ed81265646
+check 93500 fc96f9919c38d5bb
+check 93750 d4d4046cf6877a80
+check 94000 4136eabbd7345a28
+check 94250 0bad4d877950ccec
+check 94500 a091d6979635350b
+check 94750 346d51a9cd4735d9
+check 95000 07cf654da4e67900
+check 95250 0035018fa95875b8
+check 95500 c5021d8fa4d702e1
+check 95750 02aca87906779dac
+check 96000 2711518f80d45bdb
+check 96250 74e97e6782ad6fb0
+check 96500 8b1e538cd36f20e3
+check 96750 d241e41f92469643
+check 97000 0d6f432383ec2b25
+check 97250 4b4a1164f7fbafef
+check 97500 f6df30c621dc06b0
+check 97750 971fc2af191fd3d9
+check 98000 b461f9d75ed815c6
+check 98250 c3a204e5e157f1f6
+check 98500 e702ecfd54338c0d
+check 98750 151ad89e4bc5105a
+check 99000 8713b8ecf6cbb5bb
+check 99250 324c66b8dc998d9a
+check 99500 4a426d6aa9163214
+check 99750 72b715e91c3a54ee
+check 100000 734ab02053007d1c
+check 100250 b1c4dd51a1166c07
+check 100500 4e7857fed069ab4d
+check 100750 65795fe7d83bad83
+check 101000 96ab446a02e80f76
+check 101250 a1119def6ed55397
+check 101500 7da8cdb75bb755df
+check 101750 73e99ca516dda0d2
+check 102000 caa514944e0db17f
+check 102250 5d360d83164748ea
+check 102500 786bc6ae29a72a90
+check 102750 8e3bb85792a8813f
+check 103000 4d452bf8e5cc439f
+check 103250 b39be45aefb51752
+check 103500 06eaefd09da98bfc
+check 103750 9421cf5579ee1852
+check 104000 ede28e376fb58934
+check 104250 3523ff8b89c6aeb1
+check 104500 8e890e46ecf348eb
+check 104750 3f84fe25133223fd
+check 105000 2da340b93c3647a2
+check 105250 e7a8426b73d4d26b
+check 105500 667fc534204a2334
+check 105750 cf60be6a20182da7
+check 106000 1870fb3e6138fd9c
+check 106250 118e562d9d04a337
+check 106500 7746544980c65217
+check 106750 2be44460b3a14f4a
+check 107000 e35641a864c17b7e
+check 107250 4a5409cef1b65fb5
+check 107500 b08e5fd31701f689
+check 107750 dee56330d6ebcf97
+check 108000 b2b0620ece9e07c6
+check 108250 23573bd5526ffe64
+check 108500 746125b3522d64e5
+check 108750 67e8bc0cadccc12f
+check 109000 0d383dd7414b5a51
+check 109250 113cd272b1e562ee
+check 109500 76bc061481eac7cf
+check 109750 ba8794706bbb7ea3
+check 110000 bb28c5b471291ff6
+check 110250 e05452112ecc9910
+check 110500 73036916d0a8e94a
+check 110750 350b48c484d7fde4
+check 111000 886b27ece0984897
+check 111250 99cd6391b3590fe0
+check 111500 8bf0f7d4fb1156c2
+check 111750 3589f35274d9bd36
+check 112000 67bc60fd30dee59e
+check 112250 3df1687ca3aaed46
+check 112500 89e9909a45622528
+check 112750 98058a48dc79275d
+check 113000 a3ff23476b4c373c
+check 113250 793600e8e13dffcd
+check 113500 421923ea9ec6be96
+check 113750 ee859051ac450918
+check 114000 db06e20da2900eb5
+check 114250 711ef895c7dd5f89
+check 114500 ddbb53b613251be8
+check 114750 03325506dfaddf0f
+check 115000 cf48d03cd79ac8bd
+check 115250 452691bacc0841b2
+check 115500 6bec2559781d397c
+check 115750 48d6eb783e92ac9d
+check 116000 3bbf28acad49d413
+check 116250 cd6030bc00b6b87c
+check 116500 3a7ebfda25eda3b5
+check 116750 e2d9c0b0d5f39cf2
+check 117000 93d639a176384381
+check 117250 4748959c3d0dab7d
+check 117500 488abeac42ebacd7
+check 117750 2e5172899f44e84f
+check 118000 863508b63dc26fb0
+check 118250 02f79296d5aef868
+check 118500 0622057ecca123d1
+check 118750 c7d825ab7a963be1
+check 119000 fe0b88c0c1df3456
+check 119250 09926f1b0eb98c28
+check 119500 996d547e471d3430
+check 119750 c530fd1cec3098b7
+check 120000 851e8fbd5e7975d4
+check 120250 199e7ac18b508d6c
+check 120500 7e7eda1c46685277
+check 120750 5f14588eea4093ea
+check 121000 26c61b38ff4af544
+check 121250 975b780b2124fae7
+check 121500 4bdc260aec81e1ec
+check 121750 da870a6893e05fca
+check 122000 4995fca709193087
+check 122250 08cb64264836850f
+check 122500 46564d760b2390a7
+check 122750 4f558d9779e9514b
+check 123000 c196e98dc68624db
+check 123250 3e52d9de3054afa8
+check 123500 bbdd360d8b70ac45
+check 123750 0aee7ea77468be01
+check 124000 01b46a799d02e7de
+check 124250 37b30781df31b2a5
+check 124500 724fb7da0cf08af3
+check 124750 f735dbad6d15a102
+check 125000 50fc45c0b58dec7f
+check 125250 3d780006a93b7212
+check 125500 8207bdc1ae3285e2
+check 125750 870d0bd5de590a6c
+check 126000 7611e8e0a5fbd069
+check 126250 d321e853a60d76d1
+check 126500 882f9bb9d24a6bdf
+check 126750 ce9873d46a980d1c
+check 127000 bd2d07afcc89e27c
+check 127250 f2c3976bf840d86f
+check 127500 103bca2241aadbc5
+check 127750 65187ce93645ed37
+check 128000 1b0549a7aaa74045
+check 128250 f63e66c472f50c45
+check 128500 a90aab6d9748c143
+check 128750 56d3e9d349f029b4
+check 129000 b18d41d32292ecb3
+check 129250 4151e24d6655eb8f
+check 129500 a8d97a575bd77361
+check 129750 abd0668ee6f084cf
+check 130000 4952f8b110933ba1
+check 130250 3c793005a683227a
+check 130500 3403f59ebb853ec3
+check 130750 0228203c004cbe4a
+check 131000 409d9ff18c592fc3
+check 131250 022e04e1c1f4e361
+check 131500 241c05bec8435169
+check 131750 55291e3b039ecf38
+check 132000 2df137d53cb2b8f1
+check 132250 c94e4eb6563d296a
+check 132500 0039fff5f17e4569
+check 132750 f6dcba8dbef85789
+check 133000 7a0217183966ac39
+check 133250 cd896311faa0f79a
+check 133500 235f3c72db146d19
+check 133750 68811d5c89bb2fa4
+check 134000 0ea9dc7681464d1d
+check 134250 e8706a4fdc2d2fc2
+check 134500 f85dd3463d450958
+check 134750 c2d3de5b4a2540d7
+check 135000 27160f11581944c9
+check 135250 d5041c5941a443c1
+check 135500 837ec40fcce39d2d
+check 135750 ffc81e287d606745
+check 136000 20e656d8d68c10c9
+check 136250 ffe3caa6fc062449
+check 136500 bca776fc352abfda
+check 136750 505e150553a6d3de
+check 137000 289fbe1e0888765e
+check 137250 7e53d233795c7aa5
+check 137500 442b8d7bd711b795
+check 137750 115d7dd74adf0559
+check 138000 d657f8ea16ec4f26
+check 138250 e30934ffa77a7f95
+check 138500 fd30fc49fd9bacae
+check 138750 34cb82bf205d4484
+check 139000 68078937c6915aea
+check 139250 24bdc05274407aea
+check 139500 6ceecd93058a99ce
+check 139750 d6ae7233589a5940
+check 140000 4fb90eabac12b53e
+check 140250 dbdf16fff1a2b90c
+check 140500 40c0ca23d7075863
+check 140750 d73aabba7d40a681
+check 141000 c493603eae0ea87e
+check 141250 854827b3e5b1abcd
+check 141500 8c5ca16656f618a5
+check 141750 bf0ad9311cc97eac
+check 142000 a1695ba185626c92
+check 142250 2ad05ee0859a3fd5
+check 142500 fe3aa779e5261eb7
+check 142750 b1447c9eebaac0e3
+check 143000 3704201db204dfb0
+check 143250 1cf7600d94003bf7
+check 143500 e8fc659c90b25490
+check 143750 36ae55e345134fe3
+check 144000 ca919a0a4cb7ab15
+check 144250 4b41c2eda6f8c531
+check 144500 3726548e5751ebf0
+check 144750 e32de0c78e58b10b
+check 145000 61f1c272a110357c
+check 145250 5a69eb90e0be64b1
+check 145500 6b7f1232c8532e2c
+check 145750 975ff8979336304d
+check 146000 a391585ca3153ff0
+check 146250 ed2ec4e356bfc09c
+check 146500 a2719a1fc718dc40
+check 146750 8e994752b55c442f
+check 147000 3a4ab17ec50ffeb1
+check 147250 858966f342be3876
+check 147500 7df42df85509cc97
+check 147750 ccbdeeab6d3857db
+check 148000 e463f27d83594f61
+check 148250 fef231bbae2bfac0
+check 148500 bc72c3089442dbbe
+check 148750 30e89d5b8d0d2504
+check 149000 4f66943048a5a659
+check 149250 3eb10f64488b819a
+check 149500 c4d308d27a1c5ef2
+check 149750 b834d6feb4118b2a
+check 150000 7dce2f31c4fcaa51
+check 150250 d93190f99c0788ee
+check 150500 b6489459c2340c90
+check 150561 879e024af09a7d78
+end

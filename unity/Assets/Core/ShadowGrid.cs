@@ -164,11 +164,11 @@ namespace Shackleton.Core
         {
             var table = new byte[256];
             for (int i = 0; i < 256; i++)
-            {
-                double h = i / 127.5 - 1;
-                table[i] = (byte)Math.Round(255 * (0.5 + (h * Math.Sqrt(1 - h * h) + Math.Asin(h)) / Math.PI));
-            }
+                table[i] = (byte)Math.Round(255 * ShareAbove(i / 127.5 - 1));
             return table;
         }
+
+        /// <summary>Share of a disk above a horizon that lies h radii below its center.</summary>
+        public static double ShareAbove(double h) => 0.5 + (h * Math.Sqrt(1 - h * h) + ExactMath.Asin(h)) / Math.PI;
     }
 }

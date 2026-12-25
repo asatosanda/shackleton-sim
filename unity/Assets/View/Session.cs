@@ -5,19 +5,24 @@ using UnityEngine;
 
 namespace Shackleton.View
 {
-    /// <summary>Runs the simulation at its fixed rate, and records and replays it.</summary>
+    /// <summary>Runs the simulation at a multiple of real time, records and replays it, and starts missions.</summary>
     public sealed class Session : MonoBehaviour
     {
-        const int MostTicksPerFrame = 10;
+        const int MostTicksPerFrame = 10, FastestRate = 8;
+        const double MostMilliseconds = 12;   // Per frame, so that a slow computer still draws.
+        // Local summer, with the start and much of the rim in sunlight.
+        static readonly DateTime StartTime = new DateTime(2026, 12, 23, 0, 0, 0, DateTimeKind.Utc);
 
         public TerrainView Terrain;
+        public Sunlight Sunlight;
 
         /// <summary>Driver input for the next ticks, set by the camera rig.</summary>
         public RoverInput Input;
         public RoverState State { get; private set; }
         public bool Running => simulation != null;
         public SoilLayer Soil => simulation?.Soil;
-        public double Mass => simulation.Mass;
+        /// <summary>How many times faster than real time the session runs.</summary>
+        public int Rate { get; private set; } = 1;
         public bool Recording => recording != null;
         public bool Replaying => replay != null;
         public string Message { get; private set; } = "";
@@ -26,24 +31,41 @@ namespace Shackleton.View
         Recording recording, last, replaySource;
         IEnumerator<RoverInput> replay;
         RoverState previous;
+        Telemetry log;
+        bool missionWanted;
+        readonly System.Diagnostics.Stopwatch clock = new System.Diagnostics.Stopwatch();
         double owed;
 
         void Update()
         {
-            if (Terrain.Store == null)
+            if (Sunlight.Sky == null)
                 return;
             if (simulation == null)
             {
                 if (WaitForGround(TerrainView.StartX, TerrainView.StartY))
                     return;
                 // Face east, into the crater.
-                simulation = new Simulation(Terrain.Store, TerrainView.StartX, TerrainView.StartY, 1, 0);
-                previous = State = simulation.State;
+                Use(new Simulation(Terrain.Store, Sunlight.Sky, new SoilLayer(Terrain.Store), new RoverState
+                {
+                    X = TerrainView.StartX, Y = TerrainView.StartY, HeadingX = 1,
+                    Time = SunTable.ToMilliseconds(StartTime), Charge = Power.Capacity
+                }));
+            }
+            if (missionWanted)
+            {
+                if (WaitForGround(Mission.BaseX, Mission.BaseY))
+                    return;
+                missionWanted = false;
+                recording = Core.Recording.Start(Terrain.Store, Sunlight.Sky, Mission.Start(State.Time), null, out simulation);
+                Use(simulation);
+                log = new Telemetry(State);
+                Message = "Mission started and recording.";
             }
             if (!Terrain.Ready)
                 return;
 
-            owed = Math.Min(owed + Time.deltaTime, MostTicksPerFrame * Simulation.Dt);
+            owed = Math.Min(owed + Time.deltaTime * Rate, MostTicksPerFrame * Rate * Simulation.Dt);
+            clock.Restart();
             while (owed >= Simulation.Dt)
             {
                 // Missing ground pauses the clock, so a slow download never changes the result.
@@ -55,6 +77,8 @@ namespace Shackleton.View
                 }
                 owed -= Simulation.Dt;
                 Tick();
+                if (clock.Elapsed.TotalMilliseconds > MostMilliseconds)
+                    owed %= Simulation.Dt;
             }
         }
 
@@ -74,9 +98,43 @@ namespace Shackleton.View
             simulation.Step(input);
             State = simulation.State;
             recording?.Add(input, State);
+            log?.Add(State);
             if (Replaying && !replaySource.Matches(State))
                 Finish($"Replay differs at tick {State.Tick}.");
+            else if (Recording && previous.Mission == MissionResult.Underway && State.Mission != MissionResult.Underway)
+                ToggleRecording();
         }
+
+        void Use(Simulation next)
+        {
+            simulation = next;
+            previous = State = next.State;
+        }
+
+        /// <summary>Goes back to the base for a new mission, on the current date.</summary>
+        public void StartMission()
+        {
+            if (!Running || Replaying)
+                return;
+            recording = null;
+            missionWanted = true;
+            Message = "Loading the base.";
+        }
+
+        /// <summary>Changes the date. Not while recording, because time then belongs to the record.</summary>
+        public void MoveTime(TimeSpan by)
+        {
+            if (!Running || Recording || Replaying)
+                return;
+            simulation.SetTime(Sunlight.Limit(State.Time + (long)by.TotalMilliseconds));
+            State = simulation.State;
+        }
+
+        public void ChangeRate() => Rate = Rate == FastestRate ? 1 : Rate * 2;
+
+        public void SaveTelemetry() => Message = log == null
+            ? "Nothing logged yet. Press M for the mission or R to record."
+            : $"Telemetry saved to {SavedFile.Write("shackleton-telemetry.csv", log.Csv)}.";
 
         void Finish(string message)
         {
@@ -91,8 +149,9 @@ namespace Shackleton.View
                 return;
             if (!Recording)
             {
-                recording = Core.Recording.Start(Terrain.Store, State, simulation.Soil, out simulation);
-                previous = State = simulation.State;
+                recording = Core.Recording.Start(Terrain.Store, Sunlight.Sky, State, simulation.Soil, out simulation);
+                Use(simulation);
+                log = new Telemetry(State);
                 Message = "Recording.";
                 return;
             }
@@ -107,17 +166,18 @@ namespace Shackleton.View
         {
             if (!Running || Recording || Replaying)
                 return;
-            if (last == null)
+            // Going through text checks the saved file, not just what is in memory. Without a recording,
+            // this shows a mission that tools/mission played without graphics.
+            replaySource = Core.Recording.Parse(last?.Save() ?? Resources.Load<TextAsset>("DemoMission").text);
+            if (WaitForGround(replaySource.From.X, replaySource.From.Y))
             {
-                Message = "Nothing to replay yet. Press R to record.";
+                Message = "Loading the ground. Press P again in a moment.";
                 return;
             }
-            // Going through text checks the saved file, not just what is in memory.
-            replaySource = Core.Recording.Parse(last.Save());
-            simulation = replaySource.CreateSimulation(Terrain.Store);
-            previous = State = simulation.State;
+            Use(replaySource.CreateSimulation(Terrain.Store, Sunlight.Sky));
+            log = new Telemetry(State);
             replay = replaySource.Inputs().GetEnumerator();
-            Message = "Replaying.";
+            Message = last == null ? "Showing the autopilot's mission. Press T to speed it up." : "Replaying.";
         }
 
         bool WaitForGround(double x, double y)

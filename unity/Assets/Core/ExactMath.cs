@@ -49,6 +49,19 @@ namespace Shackleton.Core
             return 2 * z * sum + power * Ln2;
         }
 
+        /// <summary>Angle in radians whose sine is x, for x from -1 to 1.</summary>
+        public static double Asin(double x)
+        {
+            // Halve the angle until the series for the arctangent converges fast.
+            double t = x / (1 + Math.Sqrt(1 - x * x));
+            t /= 1 + Math.Sqrt(1 + t * t);
+            t /= 1 + Math.Sqrt(1 + t * t);
+            double t2 = t * t, sum = 0;
+            for (int k = 25; k > 0; k -= 2)
+                sum = 1.0 / k - sum * t2;
+            return 8 * t * sum;
+        }
+
         /// <summary>A positive number, or zero, to a power.</summary>
         public static double Pow(double x, double n) => x <= 0 ? 0 : n == 1 ? x : Exp(n * Log(x));
     }

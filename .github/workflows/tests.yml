@@ -30,8 +30,10 @@ jobs:
         run: python -m pytest -s
       - name: Core tests
         run: dotnet test tests/core
-      - name: Replay tool builds
-        run: dotnet build tools/replay
+      - name: The autopilot's mission replays identically
+        run: dotnet run -c Release --project tools/replay -- unity/Assets/View/Resources/DemoMission.txt
+      - name: Mission tool builds
+        run: dotnet build tools/mission
       - name: Shadows agree with ray marching
         run: dotnet run -c Release --project tools/illumination -- rays
       - name: Sunlight agrees with NASA's maps

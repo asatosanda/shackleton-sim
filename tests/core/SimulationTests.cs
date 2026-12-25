@@ -105,7 +105,7 @@ public class SimulationTests
         var sim = new Simulation(ground, 0, 0, 0, 1);
         for (int i = 0; i < 700; i++)
             sim.Step(new RoverInput(30, 20, Tool.Dig));
-        var recording = Recording.Start(ground, sim.State, sim.Soil, out Simulation live);
+        var recording = Recording.Start(ground, null, sim.State, sim.Soil, out Simulation live);
         Assert.Equal(sim.State.Bucket, live.State.Bucket);
         for (int i = 0; i < 600; i++)
         {
@@ -115,7 +115,7 @@ public class SimulationTests
         }
         recording.Finish(live.State);
         Recording loaded = Recording.Parse(recording.Save());
-        Simulation again = loaded.CreateSimulation(ground);
+        Simulation again = loaded.CreateSimulation(ground, null);
         foreach (RoverInput input in loaded.Inputs())
         {
             again.Step(input);
@@ -128,7 +128,7 @@ public class SimulationTests
     [Trait("Needs", "terrain")]
     public void SavedRecordingReplaysIdentically()
     {
-        var recording = Recording.Start(RealTerrain.Open(), StartState, null, out Simulation sim);
+        var recording = Recording.Start(RealTerrain.Open(), Sky.Value, StartState, null, out Simulation sim);
         for (int i = 0; i < 15000; i++)
         {
             sim.Step(Driver(i));
@@ -138,7 +138,7 @@ public class SimulationTests
         Assert.True(sim.State.Distance > 100);
 
         Recording loaded = Recording.Parse(recording.Save());
-        Simulation again = loaded.CreateSimulation(RealTerrain.Open());
+        Simulation again = loaded.CreateSimulation(RealTerrain.Open(), Sky.Value);
         foreach (RoverInput input in loaded.Inputs())
         {
             again.Step(input);
@@ -153,7 +153,7 @@ public class SimulationTests
     public void ChromeRecordingReplaysIdenticallyHere()
     {
         Recording recording = Recording.Parse(System.IO.File.ReadAllText(RealTerrain.TestFile("chrome-recording.txt")));
-        Simulation sim = recording.CreateSimulation(RealTerrain.Open());
+        Simulation sim = recording.CreateSimulation(RealTerrain.Open(), Sky.Value);
         foreach (RoverInput input in recording.Inputs())
         {
             sim.Step(input);
@@ -165,7 +165,7 @@ public class SimulationTests
     [Fact]
     public void NoticesATinyDifference()
     {
-        var recording = Recording.Start(new Plane { Grade = 0.1 }, StartState, null, out Simulation sim);
+        var recording = Recording.Start(new Plane { Grade = 0.1 }, null, StartState, null, out Simulation sim);
         for (int i = 0; i < 500; i++)
         {
             sim.Step(Driver(i));
@@ -180,13 +180,19 @@ public class SimulationTests
     [Fact]
     public void RejectsDamagedRecordingsAndTheWrongGround()
     {
-        var recording = Recording.Start(new Plane(), StartState, null, out _);
+        var recording = Recording.Start(new Plane(), null, StartState, null, out _);
         string text = recording.Save();
         Assert.Throws<FormatException>(() => Recording.Parse(text.Substring(0, text.Length - 4)));
         Assert.Throws<FormatException>(() => Recording.Parse("hello"));
         Assert.Throws<InvalidOperationException>(() =>
-            Recording.Parse(text.Replace("plane", "other")).CreateSimulation(new Plane()));
+            Recording.Parse(text.Replace("plane", "other")).CreateSimulation(new Plane(), null));
     }
 
-    static readonly RoverState StartState = new RoverState { X = -2687.5, Y = -6092.5, HeadingX = 0, HeadingY = 1 };
+    static readonly Lazy<Sky> Sky = new Lazy<Sky>(() => RealTerrain.Sky());
+
+    static readonly RoverState StartState = new RoverState
+    {
+        X = -2687.5, Y = -6092.5, HeadingX = 0, HeadingY = 1, Charge = Power.Capacity,
+        Time = SunTable.ToMilliseconds(new DateTime(2026, 12, 23, 0, 0, 0, DateTimeKind.Utc))
+    };
 }

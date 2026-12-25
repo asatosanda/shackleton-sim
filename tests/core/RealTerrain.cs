@@ -11,6 +11,9 @@ static class RealTerrain
     public static SunTable Sun([CallerFilePath] string path = "") => new SunTable(File.ReadAllBytes(
         Path.Combine(Path.GetDirectoryName(path), "../../unity/Assets/StreamingAssets/sun.bytes")));
 
+    public static Sky Sky([CallerFilePath] string path = "") => DiskTerrain.OpenSky(Open(path), Path.Combine(
+        Path.GetDirectoryName(path), "../../unity/Assets/StreamingAssets/sun.bytes"));
+
     public static string TestFile(string name, [CallerFilePath] string path = "") =>
         Path.Combine(Path.GetDirectoryName(path), name);
 }
