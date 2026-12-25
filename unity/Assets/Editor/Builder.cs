@@ -46,6 +46,9 @@ namespace Shackleton.Editor
             hud.Sunlight = sunlight;
             sunlight.Session = session;
             session.Sunlight = sunlight;
+            var check = session.gameObject.AddComponent<MissionCheck>();
+            check.Terrain = terrain;
+            check.Sunlight = sunlight;
             session.gameObject.AddComponent<SoilView>().Session = session;
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
