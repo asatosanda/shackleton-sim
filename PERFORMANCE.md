@@ -4,14 +4,27 @@
 
 | | Goal | Status |
 | --- | --- | --- |
-| Frame rate on a laptop | 60 fps, which is 16.7 ms per frame | 120 fps on the author's Mac, read from the counter on screen, at 1x and 8x speed |
-| Simulation | Under 2 ms per frame at 60 fps and 8x speed | About 1.3 ms, worked out from the time per tick below |
+| Frame rate on a laptop | 60 fps, which is 16.7 ms per frame | 120 fps on a Mac with an Apple M3, at 1x and 8x speed |
+| Simulation | Under 2 ms per frame at 60 fps and 8x speed | 0.40 ms at 120 fps on that Mac, so about 0.8 ms at 60 fps |
 | Download before the first view | Under 30 MB | 24.2 MB |
 
 120 fps is probably the limit of that Mac's screen, so the real headroom is not known. No other computer
 with a graphics card has been tested. Phones are not supported.
 
-## Measurements
+## On a Mac
+
+Apple M3, 1920 × 1200 pixels, from the published page on 25 December 2026, using the speed check below.
+The player was ready 8.4 s after it started.
+
+| | Frame rate | Middle frame | Slowest 1% | Worst frame | Simulation per frame |
+| --- | --- | --- | --- | --- | --- |
+| Standing still | 120 fps | 8 ms | 10 ms | 13 ms | 0.05 ms |
+| Driving, 1x | 120 fps | 8 ms | 9 ms | 10 ms | 0.06 ms |
+| Driving, 8x | 120 fps | 8 ms | 10 ms | 18 ms | 0.40 ms |
+
+Each row covers 15 seconds. One frame at 8x speed took longer than the 16.7 ms goal.
+
+## On a cloud machine
 
 Measured on 25 December 2026 on a cloud machine with 4 processor cores and no graphics card.
 
