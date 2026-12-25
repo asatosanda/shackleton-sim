@@ -21,6 +21,7 @@ The simulation uses these, so please match them exactly.
 | --- | --- |
 | Body | 1.30 m long, 1.10 m wide, 0.55 m high |
 | Mast with cameras, near the front | Top at 2.20 m |
+| Digging blade, drawn by the simulator | 0.80 m wide, edge 0.95 m ahead of the center |
 | Solar panels on the left, right and back | About 0.9 m high |
 | Whole rover | 1.80 m long, 1.60 m wide |
 

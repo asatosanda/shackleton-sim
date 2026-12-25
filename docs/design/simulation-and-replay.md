@@ -14,12 +14,12 @@ ground is still downloading, the clock waits. Results depend only on the start a
 
 **Exact arithmetic.** Sine, cosine and powers may round differently between platforms. Addition,
 multiplication, division and square root may not, under the IEEE 754 standard. The simulation uses
-only those. Turning uses the rational form of a rotation, with t the tangent of half the angle:
+only those. `ExactMath` builds sine, cosine, exponential and powers from them. Turning uses the rational form of a rotation, with t the tangent of half the angle:
 
     cos = (1 − t²) / (1 + t²),   sin = 2t / (1 + t²)
 
-**Recordings.** A text file holds a fingerprint of the terrain, the start, every input, and a
-fingerprint of the full state every 250 ticks. A replay that differs by one bit is caught.
+**Recordings.** A text file holds a fingerprint of the terrain, the start, any soil already moved, every
+input, and a fingerprint of the full state every 250 ticks. A replay that differs by one bit is caught.
 
 ## Replay without graphics
 
@@ -29,9 +29,6 @@ dotnet run --project tools/replay -- shackleton-recording.txt
 
 ## Assumptions and limits
 
-- **Driving is a stand-in.** Speed follows the throttle, there is no slip, and climbs above 25° stop
-  the rover. The top speed of 3 m/s is for convenience. The wheel and soil model replaces this in
-  milestone 4.
 - The half-angle is used in place of its tangent, which turns the rover very slightly less than
   asked. At full speed and steer the error is under 10⁻⁶ rad per tick.
 - Changing the terrain, the craters or the simulation code makes old recordings differ.

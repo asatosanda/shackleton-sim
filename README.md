@@ -3,8 +3,8 @@
 A lunar surface operations simulator on real terrain from the rim of Shackleton crater.
 
 **Status:** early development. You can drive a stand-in rover on the real terrain in a browser, under
-the real sun for any date from 2026 to 2046, and record and replay a session with identical results.
-The driving is a placeholder.
+the real sun for any date from 2026 to 2046. It slips and sinks in lunar soil, digs, and leaves tracks.
+Sessions can be recorded and replayed with identical results.
 
 Play it: https://asatosanda.github.io/shackleton-sim/
 

@@ -15,6 +15,7 @@ namespace Shackleton.Core
         public const int PerMeter = 65536;
         /// <summary>Cubic meters in one height step on one grid point.</summary>
         public const double VolumeStep = Cell * Cell / PerMeter;
+        public const int BlockSide = 16;
         const int Shift = 6, ChunkSide = 1 << Shift, Mask = ChunkSide - 1;
 
         // Loose soil slides where it is steeper than its friction angle, 35 degrees.
@@ -198,9 +199,10 @@ namespace Shackleton.Core
 
         /// <summary>
         /// Writes surface changes, in meters, into a square map whose first point is given. Only parts
-        /// changed after a version are written.
+        /// changed after a version are written. Also marks each block of BlockSide points that has a change
+        /// in it or within two points of it.
         /// </summary>
-        public void CopyTo(float[] map, int side, int firstCol, int firstRow, int after)
+        public void CopyTo(float[] map, int side, int firstCol, int firstRow, int after, byte[] blocks)
         {
             foreach (var pair in chunks)
             {
@@ -212,7 +214,14 @@ namespace Shackleton.Core
                     for (int col = Math.Max(0, -left); col < Math.Min(ChunkSide, side - left); col++)
                     {
                         int i = row * ChunkSide + col;
-                        map[(bottom + row) * side + left + col] = (chunk.Moved[i] - chunk.Rut[i]) / (float)PerMeter;
+                        int change = chunk.Moved[i] - chunk.Rut[i], y = bottom + row, x = left + col;
+                        map[y * side + x] = change / (float)PerMeter;
+                        if (change == 0)
+                            continue;
+                        for (int dy = -2; dy <= 2; dy += 4)
+                            for (int dx = -2; dx <= 2; dx += 4)
+                                if (x + dx >= 0 && y + dy >= 0 && x + dx < side && y + dy < side)
+                                    blocks[(y + dy) / BlockSide * (side / BlockSide) + (x + dx) / BlockSide] = 255;
                     }
             }
         }
