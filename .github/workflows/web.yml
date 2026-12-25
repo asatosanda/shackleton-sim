@@ -17,13 +17,12 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
       - uses: actions/cache@v4
         with:
           path: data
           key: nasa-${{ hashFiles('tools/terrain/config.json', 'tools/terrain/fetch.py', 'tools/sun/ephemeris.py', 'tools/validate/illumination.py') }}
-      - run: python -m tools.terrain.build
-      - run: python -m tools.sun.ephemeris
+      # The same command as on a fresh clone. Unity itself runs in the next steps, in its container.
+      - run: python build.py --data
       - uses: actions/cache@v4
         with:
           path: unity/Library

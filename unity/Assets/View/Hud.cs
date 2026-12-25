@@ -10,13 +10,16 @@ namespace Shackleton.View
         public Session Session;
         public CameraRig Rig;
         public Sunlight Sunlight;
+        public SpeedCheck Speed;
 
         float smoothedFrame = 1 / 60f;
-        bool announced;
+        bool announced, hidden;
         GUIStyle style, centered;
 
         void Update()
         {
+            if (Input.GetKeyDown(KeyCode.U))
+                hidden = !hidden;
             smoothedFrame = Mathf.Lerp(smoothedFrame, Time.unscaledDeltaTime, 0.05f);
             if (Terrain.Ready && Sunlight.Ready && Session.Running && !announced)
             {
@@ -27,6 +30,8 @@ namespace Shackleton.View
 
         void OnGUI()
         {
+            if (hidden)
+                return;
             float scale = Mathf.Max(1, Screen.height / 720f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             style ??= new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = false };
@@ -97,6 +102,8 @@ namespace Shackleton.View
         {
             if (Terrain.Error != null)
                 return Terrain.Error;
+            if (Speed.Report != null)
+                return Speed.Report;
             if (!announced)
                 return Terrain.Ready ? "Working out the shadows" : $"Loading NASA terrain: {Terrain.Remaining} pieces left";
             RoverState s = Session.State;
@@ -106,7 +113,7 @@ namespace Shackleton.View
             string slope = $"{Mathf.Atan((float)s.Pitch) * Mathf.Rad2Deg:0}° pitch, {Mathf.Atan((float)s.Roll) * Mathf.Rad2Deg:0}° roll";
             string date = Session.Recording || Session.Replaying ? "" : " Hold , or . to change the date (Shift for fast).";
             return $"{controls} Drag to look.\n"
-                 + $"T for speed (now {Session.Rate}x). R to {(Session.Recording ? "stop recording" : "record")}, P to replay, C to save telemetry. F for {(Sunlight.HelperLight ? "true light only" : "a helper light")}. [ and ] for exposure.\n"
+                 + $"T for speed (now {Session.Rate}x). R to {(Session.Recording ? "stop recording" : "record")}, P to replay, C to save telemetry. F for {(Sunlight.HelperLight ? "true light only" : "a helper light")}. [ and ] for exposure. U to hide this.\n"
                  + $"{Goal(s)}\n"
                  + $"{Battery(s)}\n"
                  + $"{SunTable.ToDate(s.Time):yyyy-MM-dd HH:mm} UTC, {Sun(s)}.{date}\n"

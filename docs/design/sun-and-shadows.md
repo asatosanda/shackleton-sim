@@ -102,7 +102,6 @@ not checked.
 - The rover's shadow has hard edges, and the rover does not shade itself.
 - Earthshine ignores terrain shadows. Light bounced between slopes is left out, so shadows look
   blacker than they would on the Moon.
-- The date is not part of a recording yet. It will be when power depends on sunlight.
 
 ## Interview questions
 

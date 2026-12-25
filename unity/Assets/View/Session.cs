@@ -8,7 +8,8 @@ namespace Shackleton.View
     /// <summary>Runs the simulation at a multiple of real time, records and replays it, and starts missions.</summary>
     public sealed class Session : MonoBehaviour
     {
-        const int MostTicksPerFrame = 10, FastestRate = 8;
+        public const int FastestRate = 8;
+        const int MostTicksPerFrame = 10;
         const double MostMilliseconds = 12;   // Per frame, so that a slow computer still draws.
         // Local summer, with the start and much of the rim in sunlight.
         static readonly DateTime StartTime = new DateTime(2026, 12, 23, 0, 0, 0, DateTimeKind.Utc);
@@ -31,6 +32,9 @@ namespace Shackleton.View
         Recording recording, last, replaySource;
         IEnumerator<RoverInput> replay;
         RoverState previous;
+        /// <summary>Time the last frame spent on the simulation.</summary>
+        public double SimulationMilliseconds { get; private set; }
+
         Telemetry log;
         bool missionWanted;
         readonly System.Diagnostics.Stopwatch clock = new System.Diagnostics.Stopwatch();
@@ -80,6 +84,7 @@ namespace Shackleton.View
                 if (clock.Elapsed.TotalMilliseconds > MostMilliseconds)
                     owed %= Simulation.Dt;
             }
+            SimulationMilliseconds = clock.Elapsed.TotalMilliseconds;
         }
 
         void Tick()
