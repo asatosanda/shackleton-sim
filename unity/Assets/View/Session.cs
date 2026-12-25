@@ -98,7 +98,8 @@ namespace Shackleton.View
             simulation.Step(input);
             State = simulation.State;
             recording?.Add(input, State);
-            log?.Add(State);
+            if (Recording || Replaying)
+                log.Add(State);
             if (Replaying && !replaySource.Matches(State))
                 Finish($"Replay differs at tick {State.Tick}.");
             else if (Recording && previous.Mission == MissionResult.Underway && State.Mission != MissionResult.Underway)

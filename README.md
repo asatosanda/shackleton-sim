@@ -4,6 +4,7 @@ A lunar surface operations simulator on real terrain from the rim of Shackleton 
 
 **Status:** early development. You can drive a stand-in rover on the real terrain in a browser, under
 the real sun for any date from 2026 to 2046. It slips and sinks in lunar soil, digs, and leaves tracks.
+It runs on solar power, and one mission asks for soil from a crater the Sun does not reach.
 Sessions can be recorded and replayed with identical results.
 
 Play it: https://asatosanda.github.io/shackleton-sim/
@@ -25,6 +26,13 @@ the `gh-pages` branch.
 To work in the Unity editor, run `python -m tools.terrain.build` and
 `python -m tools.sun.ephemeris`, open the `unity` folder, and
 choose **Shackleton > Create scene** from the menu.
+
+## The mission
+
+Press M. Drive about 1 km to the dark crater, dig 50 L of soil and bring it back before the battery runs
+out. Hold Z to sleep and charge, and press T to run up to eight times faster. The date decides how much
+sunlight there is, so change it with `,` and `.` before you start. To watch an autopilot do it, press P
+before recording anything. [How it works](docs/design/mission.md).
 
 ## Record and replay
 
@@ -58,6 +66,7 @@ python -m tools.validate.illumination
 - `tools/sun`: makes the table of sun positions from JPL's ephemeris
 - `tools/illumination`, `tools/validate`: compare the sunlight with NASA's maps
 - `tools/replay`: replays a recording without graphics
+- `tools/mission`: plays the mission without graphics, for one date or many, and draws the results
 - `unity/Assets/Core`: simulation code in plain C#, with no Unity dependency
 - `unity/Assets/View`: draws the terrain, the sunlight and the rover
 - `unity/Assets/Editor`: creates the scene and builds the web player

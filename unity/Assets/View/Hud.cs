@@ -68,7 +68,9 @@ namespace Shackleton.View
                 case MissionResult.BatteryEmpty: return "Mission failed: the battery ran out.";
                 case MissionResult.TooLate: return "Mission failed: time ran out.";
             }
-            string next = delivered + sample >= needed
+            bool wrongSoil = s.Bucket >= Simulation.BucketSize * 0.95 && delivered + sample < needed;
+            string next = wrongSoil ? "The bucket is full of soil from elsewhere: hold H to dump it"
+                : delivered + sample >= needed
                 ? Mission.AtBase(s) ? "You are at the base: hold H to dump" : "Bring the soil back to the base"
                 : Mission.AtSite(s) ? "You are at the dig site: hold G and drive slowly" : "Drive to the dig site, where the Sun never shines";
             return $"Mission: {next}. {sample:0} L of site soil aboard, {delivered:0} of {needed:0} L delivered, {(s.Deadline - s.Time) / 3600000.0:0.0} h left.";
@@ -81,6 +83,8 @@ namespace Shackleton.View
                 return;
             RoverState s = Session.State;
             double distance = System.Math.Sqrt((x - s.X) * (x - s.X) + (y - s.Y) * (y - s.Y));
+            if (distance < 5)
+                return;
             Vector3 at = Terrain.Camera.WorldToViewportPoint(Terrain.ScenePoint(x, y, height + 3));
             float across = at.z > 0 ? at.x : at.x < 0.5f ? 1 : 0, down = at.z > 0 ? 1 - at.y : 0.5f;
             float width = Screen.width / scale, tall = Screen.height / scale;

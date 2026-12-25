@@ -18,14 +18,19 @@ only those. `ExactMath` builds sine, cosine, exponential and powers from them. T
 
     cos = (1 − t²) / (1 + t²),   sin = 2t / (1 + t²)
 
-**Recordings.** A text file holds a fingerprint of the terrain, the start, any soil already moved, every
-input, and a fingerprint of the full state every 250 ticks. A replay that differs by one bit is caught.
+**Recordings.** A text file holds fingerprints of the terrain and the sun table, the start, the date, the
+battery, the mission, any soil already moved, every input, and a fingerprint of the full state every 250 ticks. A replay that differs by one bit is caught.
 
 ## Replay without graphics
 
 ```
-dotnet run --project tools/replay -- shackleton-recording.txt
+dotnet run --project tools/replay -- shackleton-recording.txt telemetry.csv
 ```
+
+The second file is optional. It gets the same log that C saves in the browser.
+
+To test the other way round, open the page with `?check=mission`. It replays a mission that was played
+without graphics and writes the result to the browser's console.
 
 ## Assumptions and limits
 
@@ -42,7 +47,8 @@ dotnet run --project tools/replay -- shackleton-recording.txt
 | 15,000 ticks recorded, saved, loaded and replayed in .NET | Identical at every fingerprint |
 | Start moved by 10⁻¹² m | Detected |
 | Turning circle against the exact answer | Agrees to 10⁻⁶ rad |
-| 860 ticks of driving, digging and dumping recorded in Chrome (WebAssembly), replayed in .NET on Linux | Identical at every fingerprint |
+| 1,770 ticks of driving, digging and sleeping recorded in Chrome (WebAssembly), replayed in .NET on Linux | Identical at every fingerprint |
+| 150,561 ticks of a whole mission played in .NET on Linux, replayed in Chrome | Identical at every fingerprint |
 
 The Chrome recording is kept as a test, so any change that breaks it is noticed. Mac and Windows
 desktop builds have not been compared yet.
