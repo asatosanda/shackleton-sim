@@ -42,7 +42,7 @@ dotnet run --project tools/replay -- shackleton-recording.txt
 | 15,000 ticks recorded, saved, loaded and replayed in .NET | Identical at every fingerprint |
 | Start moved by 10⁻¹² m | Detected |
 | Turning circle against the exact answer | Agrees to 10⁻⁶ rad |
-| 734 ticks recorded in Chrome (WebAssembly), replayed in .NET on Linux | Identical at every fingerprint |
+| 860 ticks of driving, digging and dumping recorded in Chrome (WebAssembly), replayed in .NET on Linux | Identical at every fingerprint |
 
 The Chrome recording is kept as a test, so any change that breaks it is noticed. Mac and Windows
 desktop builds have not been compared yet.

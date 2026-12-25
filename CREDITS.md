@@ -23,4 +23,11 @@ says its archived data sets [are in the public domain](https://pds-geosciences.w
 DE440 ephemeris and lunar orientation files from NASA's
 [Navigation and Ancillary Information Facility](https://naif.jpl.nasa.gov/), read with SpiceyPy.
 
+## Wheel tests and soil values
+
+- Single-wheel tests by Ding et al. (2011), J. Terramechanics 48, 27–45, read from the paper's figures by
+  [RoverDevKit](https://huggingface.co/datasets/PINNeAPPle-Labs/single-wheel-tests) (Duke University, MIT
+  license). Used only for checking.
+- Lunar soil values: Mitchell et al. (1974), "Apollo soil mechanics experiment S-200", NASA CR-134306.
+
 NASA does not endorse this project.

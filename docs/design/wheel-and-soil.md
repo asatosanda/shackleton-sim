@@ -114,8 +114,9 @@ validation.
 
 - **Low gravity.** Bekker's constants depend on gravity, because soil that weighs less resists less.
   Wong (2012, J. Terramechanics 49, 49–61) predicts several times more sinkage at one sixth of Earth's
-  gravity for the same load, and flight tests by Kobayashi et al. (2010) agree roughly. So the wheel tests
-  above check the method on Earth, not its result on the Moon. The lunar values come from Apollo, but how
+  gravity for the same load. Flight tests by Kobayashi et al. (2010) support that above about half of
+  Earth's gravity, but are too noisy at the Moon's to confirm it. This model adds no gravity correction, so
+  real sinkage on the Moon may be larger. The wheel tests above check the method on Earth, not on the Moon. The lunar values come from Apollo, but how
   much of their gravity effect they include was not checked.
 - n₁, c₁ and c₂ come from the simulant. No lunar values were found.
 - Every wheel steers along its own path, so all four share one slip value.
