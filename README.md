@@ -39,6 +39,9 @@ python3 build.py
 This downloads about 280 MB from NASA, prepares the data and builds the player. To play it, run
 `python3 -m http.server -d build/web` and open http://localhost:8000.
 
+GitHub runs the same data step and Unity build on every push. The full command has not been run with Unity on a
+Mac or Windows computer yet.
+
 To work in the Unity editor, run `python3 build.py --data`, open the `unity` folder, and choose
 **Shackleton > Create scene** from the menu.
 
