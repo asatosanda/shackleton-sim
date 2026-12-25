@@ -1,0 +1,63 @@
+{
+  "origin_x_m": -8677.5,
+  "origin_y_m": -14677.5,
+  "digest": "d252fe3204703897",
+  "tile_cells": 256,
+  "moon_radius_m": 1737400.0,
+  "levels": [
+    {
+      "spacing_m": 5,
+      "first_x": 0,
+      "first_y": 0,
+      "tiles_x": 12,
+      "tiles_y": 12,
+      "height_min_m": -2803.111328125,
+      "height_step_m": 0.0703125
+    },
+    {
+      "spacing_m": 10,
+      "first_x": 0,
+      "first_y": 0,
+      "tiles_x": 6,
+      "tiles_y": 6,
+      "height_min_m": -2804.90234375,
+      "height_step_m": 0.0703125
+    },
+    {
+      "spacing_m": 20,
+      "first_x": -2,
+      "first_y": -2,
+      "tiles_x": 8,
+      "tiles_y": 8,
+      "height_min_m": -2872.01171875,
+      "height_step_m": 0.07421875
+    },
+    {
+      "spacing_m": 40,
+      "first_x": -4,
+      "first_y": -4,
+      "tiles_x": 8,
+      "tiles_y": 8,
+      "height_min_m": -3265.6123046875,
+      "height_step_m": 0.080078125
+    },
+    {
+      "spacing_m": 80,
+      "first_x": -4,
+      "first_y": -4,
+      "tiles_x": 8,
+      "tiles_y": 8,
+      "height_min_m": -4377.94921875,
+      "height_step_m": 0.0966796875
+    },
+    {
+      "spacing_m": 160,
+      "first_x": -4,
+      "first_y": -4,
+      "tiles_x": 8,
+      "tiles_y": 8,
+      "height_min_m": -5495.31640625,
+      "height_step_m": 0.19140625
+    }
+  ]
+}
