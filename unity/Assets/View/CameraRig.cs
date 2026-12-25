@@ -36,7 +36,8 @@ namespace Shackleton.View
             Light();
 
             float forward = Axis(KeyCode.W, KeyCode.S), side = Axis(KeyCode.D, KeyCode.A);
-            Session.Input = Flying ? default : new RoverInput((int)(forward * 100), (int)(side * 100));
+            Session.Input = Flying ? default : new RoverInput((int)(forward * 100), (int)(side * 100),
+                Input.GetKey(KeyCode.G) ? Tool.Dig : Input.GetKey(KeyCode.H) ? Tool.Dump : Tool.None);
             if (Flying)
             {
                 transform.rotation = Quaternion.Euler(pitch, yaw, 0);

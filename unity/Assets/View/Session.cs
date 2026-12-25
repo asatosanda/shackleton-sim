@@ -16,6 +16,8 @@ namespace Shackleton.View
         public RoverInput Input;
         public RoverState State { get; private set; }
         public bool Running => simulation != null;
+        public SoilLayer Soil => simulation?.Soil;
+        public double Mass => simulation.Mass;
         public bool Recording => recording != null;
         public bool Replaying => replay != null;
         public string Message { get; private set; } = "";
@@ -89,7 +91,7 @@ namespace Shackleton.View
                 return;
             if (!Recording)
             {
-                recording = Core.Recording.Start(Terrain.Store, State, out simulation);
+                recording = Core.Recording.Start(Terrain.Store, State, simulation.Soil, out simulation);
                 previous = State = simulation.State;
                 Message = "Recording.";
                 return;
@@ -123,7 +125,7 @@ namespace Shackleton.View
             bool missing = false;
             for (int i = 0; i < 4; i++)
             {
-                TileId id = Terrain.Store.TileAt(0, x + (i % 2 * 20 - 10), y + (i / 2 * 20 - 10));
+                TileId id = Terrain.Store.TileAt(0, x + (i % 2 * 40 - 20), y + (i / 2 * 40 - 20));
                 if (Terrain.Store.Exists(id))
                     missing |= Terrain.Request(id);
             }

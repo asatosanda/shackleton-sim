@@ -62,6 +62,17 @@ namespace Shackleton.Core
             return tile.Smooth(x, y) + Craters.Height(x, y, 0);
         }
 
+        public void Heights(double west, double south, int width, double spacing, double[] into)
+        {
+            for (int row = 0, i = 0; row < width; row++)
+                for (int col = 0; col < width; col++, i++)
+                {
+                    double x = west + col * spacing, y = south + row * spacing;
+                    into[i] = Get(TileAt(0, x, y)).Smooth(x, y);
+                }
+            Craters.AddTo(into, width, west, south, spacing);
+        }
+
         /// <summary>Height from the finest level in memory, for placing cameras.</summary>
         public bool TryAnyHeight(double x, double y, out double height)
         {
@@ -84,5 +95,7 @@ namespace Shackleton.Core
         string Digest { get; }
         GroundState StateAround(double x, double y, double radius);
         double Height(double x, double y);
+        /// <summary>Fills a square grid of heights, south row first.</summary>
+        void Heights(double west, double south, int width, double spacing, double[] into);
     }
 }

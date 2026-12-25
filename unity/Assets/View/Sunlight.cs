@@ -12,14 +12,16 @@ namespace Shackleton.View
         // Local summer, with the start and much of the rim in sunlight.
         static readonly DateTime StartTime = new DateTime(2026, 12, 23, 0, 0, 0, DateTimeKind.Utc);
         const float WorkMilliseconds = 5, LoadingMilliseconds = 30;
-        const int LinesAtOnce = 16, RecenterDistance = 48;
+        const int LinesAtOnce = 16;
+        const float SoilSeconds = 0.3f;       // Shortest time between shadow updates for changed soil.
         const double SmallestMove = 0.0002;   // Radians of sun motion worth redrawing shadows for.
 
-        static readonly int[] Maps = { Id("_ShadowFar"), Id("_ShadowMid"), Id("_ShadowRim"), Id("_ShadowNear") };
-        static readonly int[] Places = { Id("_ShadowFarPlace"), Id("_ShadowMidPlace"), Id("_ShadowRimPlace"), Id("_ShadowNearPlace") };
+        static readonly int[] Maps = { Id("_ShadowFar"), Id("_ShadowMid"), Id("_ShadowRim"), Id("_ShadowNear"), Id("_ShadowClose") };
+        static readonly int[] Places = { Id("_ShadowFarPlace"), Id("_ShadowMidPlace"), Id("_ShadowRimPlace"), Id("_ShadowNearPlace"), Id("_ShadowClosePlace") };
         static int Id(string name) => Shader.PropertyToID(name);
 
         public TerrainView Terrain;
+        public Session Session;
 
         public DateTime Time { get; private set; } = StartTime;
         /// <summary>The Sun as currently drawn. It trails Time by the second or so shadows take.</summary>
@@ -30,13 +32,15 @@ namespace Shackleton.View
         /// <summary>Unphysical light for finding the way in the dark.</summary>
         public bool HelperLight { get; set; }
 
-        readonly Texture2D[] textures = new Texture2D[4];
+        readonly Texture2D[] textures = new Texture2D[5];
         readonly Stopwatch clock = new Stopwatch();
         SunTable table;
         Shadows shadows;
-        NearShadow near;
+        // One window around the camera and a finer one around the rover.
+        readonly NearShadow[] windows = new NearShadow[2];
+        readonly bool[] valid = new bool[2], moves = new bool[2];
+        readonly (double x, double y)[] centers = new (double, double)[2];
         Transform disk;
-        bool nearValid;
 
         void Awake()
         {
@@ -54,8 +58,9 @@ namespace Shackleton.View
             while (Terrain.Store == null)
                 yield return null;
             shadows = new Shadows(Terrain.Store.Manifest);
-            near = new NearShadow(shadows.Grids[2]);
-            for (int i = 0; i < 4; i++)
+            windows[0] = new NearShadow(0.5, shadows.Grids[2]);
+            windows[1] = new NearShadow(0.1, windows[0].Grid);
+            for (int i = 0; i < textures.Length; i++)
             {
                 int side = Grid(i).Side;
                 textures[i] = new Texture2D(side, side, TextureFormat.R8, false, true) { wrapMode = TextureWrapMode.Clamp };
@@ -75,19 +80,34 @@ namespace Shackleton.View
             yield return KeepUpToDate();
         }
 
-        ShadowGrid Grid(int i) => i < 3 ? shadows.Grids[i] : near.Grid;
+        ShadowGrid Grid(int i) => i < 3 ? shadows.Grids[i] : windows[i - 3].Grid;
 
         IEnumerator KeepUpToDate()
         {
+            int soilShown = 0;
+            float soilTime = 0;
             while (true)
             {
                 SunState wanted = table.At(Time);
                 bool sunMoved = !Ready || (wanted.Sun - State.Sun).Length > SmallestMove;
-                Terrain.ToMap(Terrain.Camera.transform.position, out double x, out double y);
-                bool canCover = NearShadow.CanCover(Terrain.Store, x, y);
-                bool recenter = canCover && (!nearValid || Math.Max(Math.Abs(x - near.Grid.West - NearShadow.Width / 2),
-                    Math.Abs(y - near.Grid.South - NearShadow.Width / 2)) > RecenterDistance);
-                if (!sunMoved && !recenter)
+                SoilLayer soil = Session.Soil;
+                int soilNow = soil == null ? 0 : soil.Version;
+                bool soilMoved = soilNow != soilShown && UnityEngine.Time.time > soilTime + SoilSeconds;
+                // Each window redraws if it moves, and so do the finer ones inside it.
+                int first = sunMoved ? 0 : soilMoved ? 1 : 2;
+                for (int w = 1; w >= 0; w--)
+                {
+                    Terrain.ToMap(Terrain.Camera.transform.position, out double x, out double y);
+                    if (w == 1 && Session.Running)
+                        (x, y) = (Session.State.X, Session.State.Y);
+                    if ((!valid[w] || windows[w].OffCenter(x, y) > 0.2) && windows[w].CanCover(Terrain.Store, x, y))
+                    {
+                        first = Math.Min(first, w);
+                        moves[w] = true;
+                        centers[w] = (x, y);
+                    }
+                }
+                if (first == 2)
                 {
                     yield return null;
                     continue;
@@ -104,24 +124,31 @@ namespace Shackleton.View
                             yield return null;
                     }
                 }
-                if (recenter)
+                for (int w = first; w < 2; w++)
                 {
-                    near.CenterOn(x, y);
-                    while (!near.Fill(Terrain.Store, 4))
+                    NearShadow window = windows[w];
+                    if (moves[w])
+                    {
+                        moves[w] = false;
+                        window.CenterOn(centers[w].x, centers[w].y);
+                        while (!window.Fill(Terrain.Store, 4))
+                            if (OutOfTime())
+                                yield return null;
+                        valid[w] = true;
+                    }
+                    if (!valid[w])
+                        continue;
+                    window.AddSoil(soil);
+                    window.Grid.Begin(sunMoved ? wanted : State);
+                    while (!window.Grid.Advance(LinesAtOnce))
                         if (OutOfTime())
                             yield return null;
-                    nearValid = true;
                 }
-                if (nearValid)
-                {
-                    near.Grid.Begin(sunMoved ? wanted : State);
-                    while (!near.Grid.Advance(LinesAtOnce))
-                        if (OutOfTime())
-                            yield return null;
-                }
+                soilShown = soilNow;
+                soilTime = UnityEngine.Time.time;
                 // Everything changes in one frame, so light and shadow always agree.
-                for (int i = sunMoved ? 0 : 3; i < 4; i++)
-                    Show(i, i < 3 || nearValid);
+                for (int i = sunMoved ? 0 : 3 + first; i < textures.Length; i++)
+                    Show(i, i < 3 || valid[i - 3]);
                 if (sunMoved)
                     Apply(wanted);
                 Ready = true;
@@ -133,11 +160,11 @@ namespace Shackleton.View
         /// <summary>Visible share of the Sun at a map position, from the finest shadow map there.</summary>
         public double VisibleAt(double x, double y)
         {
-            for (int i = 3; i > 0; i--)
+            for (int i = 4; i > 0; i--)
             {
                 ShadowGrid g = Grid(i);
                 double size = (g.Side - 1) * g.Spacing;
-                if ((i < 3 || nearValid) && x >= g.West && y >= g.South && x <= g.West + size && y <= g.South + size)
+                if ((i < 3 || valid[i - 3]) && x >= g.West && y >= g.South && x <= g.West + size && y <= g.South + size)
                     return g.Sample(x, y);
             }
             return shadows.Grids[0].Sample(x, y);
@@ -151,10 +178,10 @@ namespace Shackleton.View
             return true;
         }
 
-        void Show(int i, bool valid)
+        void Show(int i, bool filled)
         {
             ShadowGrid grid = Grid(i);
-            if (valid)
+            if (filled)
             {
                 textures[i].SetPixelData(grid.Lit, 0);
                 textures[i].Apply(false);
@@ -162,7 +189,7 @@ namespace Shackleton.View
             // Texture position = (map position relative to the start - xy) * z, with samples at texel centers.
             double size = grid.Side * grid.Spacing;
             Shader.SetGlobalVector(Places[i], new Vector4((float)(grid.West - grid.Spacing / 2 - TerrainView.StartX),
-                (float)(grid.South - grid.Spacing / 2 - TerrainView.StartY), valid ? (float)(1 / size) : 0, 0));
+                (float)(grid.South - grid.Spacing / 2 - TerrainView.StartY), filled ? (float)(1 / size) : 0, 0));
         }
 
         void Apply(SunState sun)

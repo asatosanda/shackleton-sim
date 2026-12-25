@@ -11,7 +11,7 @@ namespace Shackleton.Core
     /// </summary>
     public sealed class Recording
     {
-        const string Header = "shackleton-recording 1";
+        const string Header = "shackleton-recording 2";
         const int CheckEvery = 250;
 
         public string GroundDigest { get; private set; }
@@ -19,22 +19,27 @@ namespace Shackleton.Core
         public double StartY { get; private set; }
         public double HeadingX { get; private set; }
         public double HeadingY { get; private set; }
+        public long Bucket { get; private set; }
         public long Ticks { get; private set; }
 
         // Inputs are stored as runs: a value and how many ticks it was held.
         readonly List<(RoverInput input, int ticks)> runs = new List<(RoverInput, int)>();
+        // Soil already changed when the recording started: column, row, moved, rut.
+        readonly List<(int col, int row, int moved, int rut)> soil = new List<(int, int, int, int)>();
         readonly SortedDictionary<long, ulong> checks = new SortedDictionary<long, ulong>();
 
         Recording() { }
 
         /// <summary>Starts a recording, and the fresh simulation that it describes.</summary>
-        public static Recording Start(IGround ground, RoverState from, out Simulation simulation)
+        public static Recording Start(IGround ground, RoverState from, SoilLayer changed, out Simulation simulation)
         {
             var recording = new Recording
             {
                 GroundDigest = ground.Digest, StartX = from.X, StartY = from.Y,
-                HeadingX = from.HeadingX, HeadingY = from.HeadingY
+                HeadingX = from.HeadingX, HeadingY = from.HeadingY, Bucket = from.Bucket
             };
+            if (changed != null)
+                recording.soil.AddRange(changed.Changes());
             simulation = recording.CreateSimulation(ground);
             recording.checks[0] = simulation.State.Hash();
             return recording;
@@ -59,7 +64,10 @@ namespace Shackleton.Core
         {
             if (ground.Digest != GroundDigest)
                 throw new InvalidOperationException($"This was recorded on terrain {GroundDigest}, not {ground.Digest}.");
-            return new Simulation(ground, StartX, StartY, HeadingX, HeadingY);
+            var layer = new SoilLayer(ground);
+            foreach (var point in soil)
+                layer.Restore(point.col, point.row, point.moved, point.rut);
+            return new Simulation(ground, layer, StartX, StartY, HeadingX, HeadingY, Bucket);
         }
 
         public IEnumerable<RoverInput> Inputs()
@@ -76,9 +84,11 @@ namespace Shackleton.Core
         {
             var text = new StringBuilder(Header).Append('\n');
             text.Append($"ground {GroundDigest}\n");
-            text.Append($"start {Exact(StartX)} {Exact(StartY)} {Exact(HeadingX)} {Exact(HeadingY)}\n");
+            text.Append($"start {Exact(StartX)} {Exact(StartY)} {Exact(HeadingX)} {Exact(HeadingY)} {Bucket}\n");
+            foreach (var point in soil)
+                text.Append($"soil {point.col} {point.row} {point.moved} {point.rut}\n");
             foreach (var run in runs)
-                text.Append($"input {run.ticks} {run.input.Throttle} {run.input.Steer}\n");
+                text.Append($"input {run.ticks} {run.input.Throttle} {run.input.Steer} {(int)run.input.Tool}\n");
             foreach (var check in checks)
                 text.Append($"check {check.Key} {check.Value:x16}\n");
             return text.Append("end\n").ToString();
@@ -103,11 +113,14 @@ namespace Shackleton.Core
                         recording.StartY = Number(part[2]);
                         recording.HeadingX = Number(part[3]);
                         recording.HeadingY = Number(part[4]);
+                        recording.Bucket = long.Parse(part[5], CultureInfo.InvariantCulture);
+                        break;
+                    case "soil":
+                        recording.soil.Add((Whole(part[1]), Whole(part[2]), Whole(part[3]), Whole(part[4])));
                         break;
                     case "input":
-                        int ticks = int.Parse(part[1], CultureInfo.InvariantCulture);
-                        recording.runs.Add((new RoverInput(int.Parse(part[2], CultureInfo.InvariantCulture),
-                                                           int.Parse(part[3], CultureInfo.InvariantCulture)), ticks));
+                        int ticks = Whole(part[1]);
+                        recording.runs.Add((new RoverInput(Whole(part[2]), Whole(part[3]), (Tool)Whole(part[4])), ticks));
                         recording.Ticks += ticks;
                         break;
                     case "check":
@@ -120,6 +133,8 @@ namespace Shackleton.Core
             }
             return recording;
         }
+
+        static int Whole(string text) => int.Parse(text, CultureInfo.InvariantCulture);
 
         // The bits themselves, so no rounding can creep in through text.
         static string Exact(double value) => BitConverter.DoubleToInt64Bits(value).ToString("x16");

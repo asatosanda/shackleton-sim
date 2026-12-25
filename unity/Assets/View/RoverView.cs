@@ -14,14 +14,17 @@ namespace Shackleton.View
 
         public Session Session;
 
-        // The rover's shape as ten boxes, which the ground shader uses for its shadow.
+        // The rover's shape as eleven boxes, which the ground shader uses for its shadow.
         readonly List<Vector4> shadowCenters = new List<Vector4>(), shadowHalfSizes = new List<Vector4>();
         readonly List<Transform> wheels = new List<Transform>();
         Material material;
+        Transform blade;
 
         void Start()
         {
             SetShadowShape();
+            material = new Material(Resources.Load<Shader>("StandIn"));
+            blade = Box("Blade", BladeCenter(RoverSpec.BladeRaised), BladeSize, new Color(0.45f, 0.45f, 0.47f));
             var model = Resources.Load<GameObject>("Rover");
             if (model != null)
             {
@@ -42,12 +45,21 @@ namespace Shackleton.View
             transform.SetPositionAndRotation(position, rotation);
             Shader.SetGlobalMatrix("_ToRover", transform.worldToLocalMatrix);
             RoverState s = Session.State;
+            blade.localPosition = BladeCenter(s.BladeDepth);
+            shadowCenters[shadowCenters.Count - 1] = blade.localPosition;
+            Shader.SetGlobalVectorArray("_RoverCenters", shadowCenters);
             Shader.SetGlobalVector("_MapShift", new Vector2((float)(s.X - TerrainView.StartX) - position.x,
                                                             (float)(s.Y - TerrainView.StartY) - position.z));
-            float angle = (float)(Session.State.Speed / RoverSpec.WheelRadius) * Time.deltaTime * Mathf.Rad2Deg;
+            float angle = (float)(Session.State.RimSpeed / RoverSpec.WheelRadius) * Time.deltaTime * Mathf.Rad2Deg;
             foreach (Transform wheel in wheels)
                 wheel.Rotate(angle, 0, 0, Space.Self);
         }
+
+        static readonly Vector3 BladeSize = new Vector3((float)RoverSpec.BladeWidth, 0.25f, 0.10f);
+
+        /// <summary>The blade's edge is at its lowest front corner.</summary>
+        static Vector3 BladeCenter(double depth) =>
+            new Vector3(0, BladeSize.y / 2 - (float)depth, (float)RoverSpec.BladeForward - BladeSize.z / 2);
 
         void SetShadowShape()
         {
@@ -63,6 +75,7 @@ namespace Shackleton.View
             for (int i = 0; i < 4; i++)
                 Add(new Vector3((i % 2 * 2 - 1) * (float)RoverSpec.Track / 2, radius, (1 - i / 2 * 2) * (float)RoverSpec.Wheelbase / 2),
                     new Vector3((float)RoverSpec.WheelWidth, 1.8f * radius, 1.8f * radius));
+            Add(BladeCenter(RoverSpec.BladeRaised), BladeSize);
             Shader.SetGlobalVectorArray("_RoverCenters", shadowCenters);
             Shader.SetGlobalVectorArray("_RoverHalfSizes", shadowHalfSizes);
 
@@ -75,7 +88,6 @@ namespace Shackleton.View
 
         void BuildStandIn()
         {
-            material = new Material(Resources.Load<Shader>("StandIn"));
             const float length = (float)RoverSpec.BodyLength, width = (float)RoverSpec.BodyWidth, height = (float)RoverSpec.BodyHeight;
             const float floor = (float)RoverSpec.GroundClearance, mast = (float)RoverSpec.MastHeight;
             var gold = new Color(0.75f, 0.55f, 0.25f);
@@ -96,7 +108,7 @@ namespace Shackleton.View
             }
         }
 
-        void Box(string partName, Vector3 center, Vector3 size, Color color)
+        Transform Box(string partName, Vector3 center, Vector3 size, Color color)
         {
             var vertices = new List<Vector3>();
             var triangles = new List<int>();
@@ -108,7 +120,9 @@ namespace Shackleton.View
             }
             for (int i = 0; i < vertices.Count; i++)
                 vertices[i] = Vector3.Scale(vertices[i], size);
-            Part(partName, ToMesh(vertices, triangles), color).localPosition = center;
+            Transform part = Part(partName, ToMesh(vertices, triangles), color);
+            part.localPosition = center;
+            return part;
         }
 
         /// <summary>A wheel along the x axis, with raised bars so that its turning is visible.</summary>

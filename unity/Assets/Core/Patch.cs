@@ -9,7 +9,7 @@ namespace Shackleton.Core
     public sealed class Patch
     {
         public const int Cells = 64, Side = Cells + 1;
-        public const int FinestLevel = -4, CoarsestLevel = 7;
+        public const int FinestLevel = -6, CoarsestLevel = 7;
 
         public readonly TileId Id;
         /// <summary>Center in the local frame. Positions are relative to it.</summary>

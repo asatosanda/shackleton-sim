@@ -12,27 +12,41 @@ public class SimulationTests
         public string Digest => "plane";
         public GroundState StateAround(double x, double y, double radius) => GroundState.Ready;
         public double Height(double x, double y) => Grade * x;
+        public void Heights(double west, double south, int width, double spacing, double[] into)
+        {
+            for (int i = 0; i < width * width; i++)
+                into[i] = Grade * (west + i % width * spacing);
+        }
     }
 
-    static RoverInput Driver(int tick) => new RoverInput(tick % 900 < 700 ? 100 : -60, (tick / 130 % 5 - 2) * 40);
+    static RoverInput Driver(int tick) => new RoverInput(tick % 900 < 700 ? 100 : -60, (tick / 130 % 5 - 2) * 40, tick % 2000 < 500 ? Tool.Dig : tick % 2000 < 1800 ? Tool.None : Tool.Dump);
 
     [Fact]
-    public void DrivesStraightAtTheSetSpeed()
+    public void RollsOnLevelGroundWithLittleSlip()
     {
         var sim = new Simulation(new Plane(), 0, 0, 0, 1);
         for (int i = 0; i < 1000; i++)
             sim.Step(new RoverInput(50, 0));
-        Assert.Equal(1.5, sim.State.Speed, 9);
-        // 1.5 s to reach 1.5 m/s covers half the distance of driving at full speed.
-        Assert.InRange(sim.State.Y, 28.85, 28.9);
+        Assert.Equal(0.5, sim.State.RimSpeed, 9);
+        Assert.InRange(sim.State.Slip, 0.01, 0.12);
+        Assert.InRange(sim.State.Speed, 0.44, 0.495);
+        Assert.InRange(sim.State.Sinkage, 0.01, 0.04);
+        Assert.InRange(sim.State.Power, 20, 120);
         Assert.Equal(0, sim.State.X, 12);
+        // It stops, and then stays stopped.
+        for (int i = 0; i < 200; i++)
+            sim.Step(default);
+        double y = sim.State.Y;
+        sim.Step(default);
+        Assert.Equal(y, sim.State.Y);
+        Assert.Equal(0, sim.State.Speed);
     }
 
     [Fact]
     public void PositiveSteerTurnsRightOnTheExpectedCircle()
     {
         var sim = new Simulation(new Plane(), 0, 0, 0, 1);
-        for (int i = 0; i < 50; i++)
+        for (int i = 0; i < 100; i++)
             sim.Step(new RoverInput(100, 100));
         Assert.True(sim.State.X > 0 && sim.State.HeadingX > 0);
         // On a circle of radius R the heading turns by distance / R.
@@ -40,33 +54,88 @@ public class SimulationTests
         Assert.Equal(sim.State.Distance / Simulation.TightestTurn, turned, 6);
     }
 
-    [Fact]
-    public void ReportsPitchAndRollAndStopsOnSteepClimbs()
+    [Theory]
+    [InlineData(5, true)]
+    [InlineData(10, true)]
+    [InlineData(15, true)]
+    [InlineData(20, false)]
+    [InlineData(25, false)]
+    public void ClimbsGentleSlopesOnly(double degrees, bool climbs)
     {
-        var sim = new Simulation(new Plane { Grade = 0.6 }, 0, 0, 1, 0);
-        Assert.Equal(0.6, sim.State.Pitch, 9);
-        for (int i = 0; i < 100; i++)
-            sim.Step(new RoverInput(100, 0));
-        Assert.Equal(0, sim.State.Distance);
-        for (int i = 0; i < 100; i++)
-            sim.Step(new RoverInput(-100, 0));
-        Assert.True(sim.State.X < -1);
+        var sim = new Simulation(new Plane { Grade = Math.Tan(degrees * Math.PI / 180) }, 0, 0, 1, 0);
+        for (int i = 0; i < 1500; i++)
+            sim.Step(new RoverInput(30, 0));
+        Assert.Equal(climbs, sim.State.Speed > 0.01);
+        Assert.True(climbs || sim.State.Sinkage > 0.05);
+    }
+
+    [Fact]
+    public void SlipAndSinkageGrowWithSlope()
+    {
+        double lastSlip = -1, lastSinkage = 0;
+        foreach (double grade in new[] { -0.1, 0, 0.1, 0.2 })
+        {
+            var sim = new Simulation(new Plane { Grade = grade }, 0, 0, 1, 0);
+            for (int i = 0; i < 1000; i++)
+                sim.Step(new RoverInput(30, 0));
+            Assert.True(sim.State.Slip > lastSlip);
+            Assert.True(grade <= 0 || sim.State.Sinkage > lastSinkage);
+            (lastSlip, lastSinkage) = (sim.State.Slip, sim.State.Sinkage);
+        }
+    }
+
+    [Fact]
+    public void DriftsDownhillAcrossASlopeButHoldsWhenStopped()
+    {
         // Facing map y with the ground rising to the right rolls the rover up on its right side.
-        Assert.Equal(0.6, new Simulation(new Plane { Grade = 0.6 }, 0, 0, 0, 1).State.Roll, 9);
+        var sim = new Simulation(new Plane { Grade = 0.2 }, 0, 0, 0, 1);
+        Assert.Equal(0.2, sim.State.Roll, 9);
+        for (int i = 0; i < 500; i++)
+            sim.Step(default);
+        Assert.Equal(0, sim.State.X);
+        for (int i = 0; i < 1000; i++)
+            sim.Step(new RoverInput(30, 0));
+        Assert.True(sim.State.X < -0.05 && sim.State.Y > 3, $"{sim.State.X} {sim.State.Y}");
+    }
+
+    [Fact]
+    public void RecordingKeepsEarlierDigging()
+    {
+        var ground = new Plane { Grade = 0.05 };
+        var sim = new Simulation(ground, 0, 0, 0, 1);
+        for (int i = 0; i < 700; i++)
+            sim.Step(new RoverInput(30, 20, Tool.Dig));
+        var recording = Recording.Start(ground, sim.State, sim.Soil, out Simulation live);
+        Assert.Equal(sim.State.Bucket, live.State.Bucket);
+        for (int i = 0; i < 600; i++)
+        {
+            var input = new RoverInput(-40, -30, i > 300 ? Tool.Dump : Tool.None);
+            live.Step(input);
+            recording.Add(input, live.State);
+        }
+        recording.Finish(live.State);
+        Recording loaded = Recording.Parse(recording.Save());
+        Simulation again = loaded.CreateSimulation(ground);
+        foreach (RoverInput input in loaded.Inputs())
+        {
+            again.Step(input);
+            Assert.True(loaded.Matches(again.State));
+        }
+        Assert.Equal(sim.Soil.TotalMoved() + sim.State.Bucket, again.Soil.TotalMoved() + again.State.Bucket);
     }
 
     [Fact]
     [Trait("Needs", "terrain")]
     public void SavedRecordingReplaysIdentically()
     {
-        var recording = Recording.Start(RealTerrain.Open(), StartState, out Simulation sim);
+        var recording = Recording.Start(RealTerrain.Open(), StartState, null, out Simulation sim);
         for (int i = 0; i < 15000; i++)
         {
             sim.Step(Driver(i));
             recording.Add(Driver(i), sim.State);
         }
         recording.Finish(sim.State);
-        Assert.True(sim.State.Distance > 300);
+        Assert.True(sim.State.Distance > 100);
 
         Recording loaded = Recording.Parse(recording.Save());
         Simulation again = loaded.CreateSimulation(RealTerrain.Open());
@@ -96,7 +165,7 @@ public class SimulationTests
     [Fact]
     public void NoticesATinyDifference()
     {
-        var recording = Recording.Start(new Plane { Grade = 0.1 }, StartState, out Simulation sim);
+        var recording = Recording.Start(new Plane { Grade = 0.1 }, StartState, null, out Simulation sim);
         for (int i = 0; i < 500; i++)
         {
             sim.Step(Driver(i));
@@ -111,7 +180,7 @@ public class SimulationTests
     [Fact]
     public void RejectsDamagedRecordingsAndTheWrongGround()
     {
-        var recording = Recording.Start(new Plane(), StartState, out _);
+        var recording = Recording.Start(new Plane(), StartState, null, out _);
         string text = recording.Save();
         Assert.Throws<FormatException>(() => Recording.Parse(text.Substring(0, text.Length - 4)));
         Assert.Throws<FormatException>(() => Recording.Parse("hello"));
