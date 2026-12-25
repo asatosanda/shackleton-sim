@@ -66,8 +66,11 @@ This assumes that those hours use the whole battery. If NASA keeps a reserve, th
 - This rover drives up to 1 m/s and VIPER 0.2 m/s. Crossing the same ground uses less energy here,
   because the computers and heaters run for less time.
 - Sunlight is checked once a second while awake.
-- Shadows come from terrain on a 10 m grid. Small craters count only through the rover's own height.
-  The rover's own shadow, and soil it has piled up, do not shade the panels.
+- Shadows come from terrain on a 10 m grid, so small bumps and craters nearby are missed. Along the
+  autopilot's drive on 23 December 2026 the panels count as lit 97.4% of the time, and 93.3% with the finest
+  ground included. That is worth about 10 Wh. On the two other dates tried, the gap was 1.4 points or less.
+- The panels can be lit while the ground at the wheels is dark, because they sit 0.6 m up.
+- The rover's own shadow, and soil it has piled up, do not shade the panels.
 - The battery does not age, lose energy while charging, or lose capacity in the cold.
 - Temperature is not modeled. Heaters are part of the fixed loads.
 - Earthshine and light reflected from the ground give no power.
